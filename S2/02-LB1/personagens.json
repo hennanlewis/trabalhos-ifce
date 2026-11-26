@@ -1,6 +1,25 @@
 {
   "titulo": "Úrsula",
   "autora": "Maria Firmina dos Reis",
+  "disciplina": "Literatura Brasileira I",
+  "trabalho": "Trabalho 02",
+  "elenco": {
+    "Úrsula": { "arquivo": "assets/personagens/personagem-01.webp" },
+    "Tancredo": {
+      "arquivo": "assets/personagens/personagem-02.webp",
+      "variantes": { "2": "assets/personagens/personagem-02b.webp" }
+    },
+    "Túlio": { "arquivo": "assets/personagens/personagem-03.webp" },
+    "Suzana": { "arquivo": "assets/personagens/personagem-04.webp" },
+    "Luiza B.": { "arquivo": "assets/personagens/personagem-05.webp" },
+    "pais do Tancredo": { "arquivo": "assets/personagens/personagem-06.webp" },
+    "Adelaide": { "arquivo": "assets/personagens/personagem-07.webp" },
+    "comendador": { "arquivo": "assets/personagens/personagem-08.webp" },
+    "feitor branco": { "arquivo": "assets/personagens/personagem-09.webp" },
+    "capangas": { "arquivo": "assets/personagens/personagem-10.webp" },
+    "sacerdote": { "arquivo": "assets/personagens/personagem-11.webp" },
+    "Frei Luís de Santa Úrsula": { "arquivo": "assets/personagens/personagem-12.webp" }
+  },
   "capitulos": [
     {
       "index": 1,
@@ -72,6 +91,12 @@
         "Tancredo",
         "Adelaide",
         "pais do Tancredo"
+      ],
+      "cenas": [
+        {
+          "arquivo": "assets/cenas/cena1.webp",
+          "legenda": "Adelaide, no esplendor do salão — o amor que Tancredo deixou para trás."
+        }
       ]
     },
     {
@@ -91,6 +116,16 @@
         "Suzana",
         "Túlio",
         "Úrsula"
+      ],
+      "cenas": [
+        {
+          "arquivo": "assets/cenas/cena2.webp",
+          "legenda": "Suzana e a lembrança da África livre — a terra que nunca voltou a ver."
+        },
+        {
+          "arquivo": "assets/cenas/cena3.webp",
+          "legenda": "O porão do navio negreiro — a travessia que arrancou Suzana de sua terra."
+        }
       ]
     },
     {

@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Úrsula — Teatro de Papel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ouro: #d9b26a;
+    --ouro-claro: #f3e1b6;
+    --ouro-escuro: #8a6a2c;
+    --vinho: #7c1220;
+    --papel: #efe6d2;
+    --tinta: #1a0b09;
+    --dur-cortina: 1500ms;
+    --ease-cortina: cubic-bezier(.62, .02, .3, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.3vh, 16px);
+    padding: clamp(10px, 2vh, 26px) clamp(10px, 2vw, 32px);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% -10%, rgba(124, 18, 32, .35), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 50% 110%, rgba(217, 178, 106, .07), transparent 70%),
+      repeating-linear-gradient(90deg, #0b0506 0 3px, #13090a 3px 44px),
+      #090405;
+    color: var(--papel);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ================= CABEÇALHO ================= */
+  .topo {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.1;
+  }
+
+  .topo h1 {
+    margin: 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.6vw, 1.75rem);
+    letter-spacing: .34em;
+    text-indent: .34em;
+    color: var(--ouro-claro);
+    text-shadow: 0 1px 0 var(--ouro-escuro), 0 0 24px rgba(217, 178, 106, .3);
+  }
+
+  .topo .sub {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: .45em;
+    font-size: clamp(.72rem, 1.35vw, .9rem);
+    letter-spacing: .06em;
+    color: rgba(239, 230, 210, .62);
+  }
+
+  .topo .sub #autora {
+    font-style: italic;
+    color: var(--ouro);
+  }
+
+  .topo .ponto { opacity: .35; }
+
+  /* ================= PALCO ================= */
+  .teatro {
+    width: min(1180px, 94vw);
+  }
+
+  @media (min-aspect-ratio: 4/3) {
+    .teatro {
+      width: min(1180px, 94vw, max(400px, calc((100dvh - 315px) * 16 / 9)));
+    }
+  }
+
+  .moldura {
+    padding: clamp(5px, .7vw, 10px);
+    border-radius: 8px;
+    background: linear-gradient(180deg, #59331e, #331b10 38%, #1d0f09 100%);
+    box-shadow:
+      0 0 0 1px rgba(217, 178, 106, .42),
+      0 0 0 6px #170b07,
+      0 0 0 7px rgba(217, 178, 106, .16),
+      0 26px 70px rgba(0, 0, 0, .8),
+      inset 0 1px 0 rgba(255, 226, 170, .18);
+  }
+
+  .palco {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #120a0b;
+    isolation: isolate;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .9);
+  }
+
+  .fundo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url("assets/bg.webp") center / cover no-repeat;
+  }
+
+  /* Brilho do holofote sobre a cena */
+  .palco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 58% 60% at 50% 12%, rgba(255, 231, 183, .13), transparent 72%),
+      radial-gradient(ellipse 36% 46% at 50% 8%, rgba(255, 240, 205, .09), transparent 70%);
+    mix-blend-mode: screen;
+  }
+
+  .vinheta {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 78% 76% at 50% 44%, transparent 38%, rgba(0, 0, 0, .55) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, .3), transparent 22%, transparent 84%, rgba(0, 0, 0, .28));
+  }
+
+  /* ================= CONTEÚDO DA CENA ================= */
+  .conteudo {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  /* ----- Elenco: cartões de personagem ----- */
+  .conteudo.elenco {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6.2%;
+    padding-top: 6%;
+  }
+
+  .figura {
+    position: relative;
+    flex: 0 0 auto;
+    margin: 0;
+    transform: translateZ(0);
+  }
+
+  .figura img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, .62),
+      0 2px 6px rgba(0, 0, 0, .5),
+      0 0 0 1px rgba(0, 0, 0, .55);
+    filter: brightness(.97) saturate(1.02);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .figura.sem-imagem {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 6%;
+    text-align: center;
+    background: #e8dcc8;
+    color: #5b4630;
+    border: 1px solid #b9a483;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .6);
+    font-family: "Cinzel", serif;
+    font-size: clamp(.55rem, 1vw, .9rem);
+  }
+
+  /* ----- Cena: ilustração de corpo inteiro ----- */
+  .conteudo.quadro { overflow: hidden; }
+
+  .conteudo.quadro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: respirar 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes respirar {
+    from { transform: scale(1.001); }
+    to   { transform: scale(1.035); }
+  }
+
+  /* ----- Cartaz (capítulos sem personagens) ----- */
+  .conteudo.cartaz {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: clamp(4px, 1vh, 12px);
+    padding: 8%;
+  }
+
+  .cartaz .sobre {
+    font-family: "Cinzel", serif;
+    letter-spacing: .42em;
+    text-indent: .42em;
+    font-size: clamp(.6rem, 1.35vw, .85rem);
+    color: var(--ouro);
+    opacity: .85;
+  }
+
+  .cartaz .nome-obra {
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 5.4vw, 4rem);
+    letter-spacing: .18em;
+    text-indent: .18em;
+    color: var(--ouro-claro);
+    text-shadow: 0 2px 0 var(--ouro-escuro), 0 0 40px rgba(217, 178, 106, .35);
+    margin: 0;
+  }
+
+  .cartaz .autor {
+    font-style: italic;
+    font-size: clamp(.85rem, 1.9vw, 1.25rem);
+    color: rgba(239, 230, 210, .78);
+    margin: 0;
+  }
+
+  .cartaz .filete {
+    width: min(320px, 44%);
+    height: 1px;
+    margin: clamp(6px, 1.4vh, 14px) auto;
+    background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+  }
+
+  .cartaz .cap-nome {
+    font-family: "Cinzel", serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: clamp(.62rem, 1.3vw, .88rem);
+    color: rgba(239, 230, 210, .72);
+    margin: 0;
+  }
+
+  /* ================= CORTINAS ================= */
+  .cortina {
+    position: absolute;
+    top: 0;
+    height: 106%;
+    width: 72%;
+    z-index: 30;
+    pointer-events: none;
+    transform-origin: left center;
+    transition: transform var(--dur-cortina) var(--ease-cortina);
+    will-change: transform;
+  }
+
+  .cortina::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("assets/curtain-movable.webp") left top / 100% 100% no-repeat;
+    filter: drop-shadow(0 0 22px rgba(0, 0, 0, .55));
+  }
+
+  .cortina.esq { left: 0; }
+
+  .cortina.dir {
+    right: 0;
+    left: auto;
+    transform-origin: right center;
+    filter: brightness(1.4) saturate(1.03);
+  }
+
+  .cortina.dir::before { transform: scaleX(-1); }
+
+  .palco.aberto .cortina.esq { transform: scaleX(.1); }
+  .palco.aberto .cortina.dir { transform: scaleX(.1); }
+
+  /* Sanefa fixa (cortina amarrada) */
+  .valance {
+    position: absolute;
+    top: -1%;
+    width: 35%;
+    aspect-ratio: 998 / 768;
+    z-index: 34;
+    pointer-events: none;
+    background: url("assets/curtain-top.webp") left top / 100% 100% no-repeat;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55));
+  }
+
+  .valance.esq { left: -1%; }
+
+  .valance.dir {
+    right: -1%;
+    left: auto;
+    transform: scaleX(-1);
+  }
+
+  /* Dica / chamada para abrir */
+  .dica {
+    position: absolute;
+    z-index: 36;
+    left: 50%;
+    bottom: 7%;
+    transform: translateX(-50%);
+    padding: .55em 1.15em;
+    border: 1px solid rgba(217, 178, 106, .55);
+    border-radius: 2px;
+    background: rgba(12, 5, 5, .55);
+    color: var(--ouro-claro);
+    font-family: "Cinzel", serif;
+    font-size: clamp(.55rem, 1.1vw, .78rem);
+    letter-spacing: .22em;
+    text-indent: .22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .5s ease .3s;
+    animation: pulsar 3.4s ease-in-out infinite;
+  }
+
+  .palco.aberto .dica { opacity: 0; transition-delay: 0s; }
+
+  @keyframes pulsar {
+    0%, 100% { opacity: .55; }
+    50% { opacity: .95; }
+  }
+
+  /* ================= PLACA (legenda do palco) ================= */
+  .interface {
+    width: min(1180px, 94vw);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(6px, 1vh, 10px);
+  }
+
+  .placa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1px;
+    min-height: 74px;
+    justify-content: center;
+  }
+
+  .placa .linha {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+  }
+
+  .placa .selo {
+    font-family: "Cinzel", serif;
+    font-size: clamp(.58rem, 1.1vw, .72rem);
+    letter-spacing: .26em;
+    text-indent: .26em;
+    text-transform: uppercase;
+    color: var(--ouro);
+    opacity: .85;
+  }
+
+  .placa .tipo {
+    font-family: "Cinzel", serif;
+    font-size: clamp(.5rem, .95vw, .62rem);
+    letter-spacing: .2em;
+    text-indent: .2em;
+    text-transform: uppercase;
+    color: rgba(239, 230, 210, .55);
+    border: 1px solid rgba(217, 178, 106, .3);
+    border-radius: 999px;
+    padding: .18em .8em;
+  }
+
+  .placa h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+    color: var(--papel);
+  }
+
+  .placa p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: clamp(.78rem, 1.45vw, .98rem);
+    font-style: italic;
+    color: rgba(239, 230, 210, .66);
+  }
+
+  /* ================= AÇÕES ================= */
+  .acoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(6px, 1vw, 12px);
+  }
+
+  .btn {
+    font-family: "Cinzel", serif;
+    font-size: clamp(.62rem, 1.15vw, .78rem);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #22130a;
+    background: linear-gradient(180deg, var(--ouro-claro), var(--ouro) 48%, #b18a44);
+    border: 1px solid #6c5322;
+    border-radius: 3px;
+    padding: .8em 1.5em;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #5a4218, 0 8px 16px rgba(0, 0, 0, .45);
+    transition: filter .15s ease, transform .1s ease, box-shadow .1s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) { filter: brightness(1.07); }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #5a4218, 0 4px 9px rgba(0, 0, 0, .45);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--ouro-claro);
+    outline-offset: 3px;
+  }
+
+  .btn:disabled { opacity: .32; cursor: not-allowed; box-shadow: 0 3px 0 #3b2c12; }
+
+  .btn.principal {
+    min-width: 13.5em;
+    color: var(--ouro-claro);
+    background: linear-gradient(180deg, #c9313f, var(--vinho) 52%, #540a13);
+    border-color: var(--ouro-escuro);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+    box-shadow: 0 3px 0 #34060d, 0 10px 20px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+
+  .btn.principal:active:not(:disabled) { box-shadow: 0 0 0 #34060d, 0 4px 9px rgba(0, 0, 0, .5); }
+
+  .btn.seta {
+    width: 2.9em;
+    height: 2.9em;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(.8rem, 1.4vw, 1rem);
+  }
+
+  .btn.fantasma {
+    background: transparent;
+    color: var(--ouro);
+    border: 1px solid rgba(217, 178, 106, .42);
+    box-shadow: none;
+    padding: .7em 1.05em;
+  }
+
+  .btn.fantasma:active:not(:disabled) { transform: translateY(1px); }
+
+  .btn.fantasma[aria-pressed="true"] {
+    background: rgba(217, 178, 106, .15);
+    border-color: var(--ouro);
+    color: var(--ouro-claro);
+  }
+
+  .acoes-sec {
+    display: flex;
+    gap: 8px;
+    margin-left: clamp(2px, 1.2vw, 16px);
+    padding-left: clamp(2px, 1.2vw, 16px);
+    border-left: 1px solid rgba(217, 178, 106, .18);
+  }
+
+  /* ================= PROGRESSO ================= */
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(4px, .6vw, 7px);
+    width: 100%;
+  }
+
+  .dot {
+    width: clamp(20px, 2.1vw, 26px);
+    height: clamp(20px, 2.1vw, 26px);
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(217, 178, 106, .32);
+    background: rgba(0, 0, 0, .38);
+    color: rgba(239, 230, 210, .6);
+    font-family: "Cinzel", serif;
+    font-size: clamp(.5rem, .8vw, .64rem);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+
+  .dot:hover:not(:disabled) { border-color: var(--ouro); color: var(--ouro-claro); transform: translateY(-1px); }
+
+  .dot[aria-current="true"] {
+    background: var(--ouro);
+    border-color: var(--ouro-claro);
+    color: #2a0d0f;
+    box-shadow: 0 0 12px rgba(217, 178, 106, .5);
+  }
+
+  .dot:disabled { cursor: not-allowed; opacity: .6; }
+
+  /* ================= RODAPÉ ================= */
+  .rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4em .9em;
+    font-size: clamp(.66rem, 1.15vw, .78rem);
+    color: rgba(239, 230, 210, .38);
+    text-align: center;
+  }
+
+  .rodape kbd {
+    font-family: "Cinzel", serif;
+    font-size: .92em;
+    border: 1px solid rgba(217, 178, 106, .28);
+    border-radius: 3px;
+    padding: 0 .4em;
+    color: rgba(239, 230, 210, .55);
+  }
+
+  .aviso-offline {
+    color: rgba(217, 178, 106, .55);
+    font-style: italic;
+  }
+
+  .aviso-offline[hidden] { display: none; }
+
+  /* ================= RESPONSIVO / MOVIMENTO ================= */
+  @media (max-width: 620px) {
+    .acoes-sec {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+      width: 100%;
+      justify-content: center;
+    }
+    .placa { min-height: 0; }
+    .placa p { font-size: .78rem; }
+    .cortina { width: 76%; }
+    .valance { width: 38%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .conteudo.quadro img { animation: none; }
+    .dica { animation: none; opacity: .8; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topo">
+    <h1 id="obra">Úrsula</h1>
+    <p class="sub">
+      <span id="autora">Maria Firmina dos Reis</span>
+      <span class="ponto">·</span>
+      <span id="disciplina">Literatura Brasileira I</span>
+      <span class="ponto">·</span>
+      <span id="trabalho">Trabalho 02</span>
+    </p>
+  </header>
+
+  <main class="teatro">
+    <div class="moldura">
+      <div class="palco" id="palco">
+        <div class="fundo" aria-hidden="true"></div>
+
+        <div class="conteudo cartaz" id="conteudo"></div>
+
+        <div class="vinheta" aria-hidden="true"></div>
+
+        <div class="valance esq" aria-hidden="true"></div>
+        <div class="valance dir" aria-hidden="true"></div>
+
+        <div class="cortina esq" aria-hidden="true"></div>
+        <div class="cortina dir" aria-hidden="true"></div>
+
+        <div class="dica" id="dica">toque para abrir a cortina</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="interface">
+    <div class="placa" aria-live="polite">
+      <div class="linha">
+        <span class="selo" id="selo">Abertura</span>
+        <span class="tipo" id="tipo">Prólogo</span>
+      </div>
+      <h2 id="tituloPainel">Úrsula</h2>
+      <p id="detalhe"></p>
+    </div>
+
+    <div class="acoes">
+      <button class="btn seta fantasma" id="btnAnterior" type="button" aria-label="Cena anterior" title="Cena anterior (←)">‹</button>
+      <button class="btn principal" id="btnCortina" type="button" aria-expanded="false">Abrir cortina</button>
+      <button class="btn seta fantasma" id="btnProximo" type="button" aria-label="Próxima cena" title="Próxima cena (→)">›</button>
+
+      <div class="acoes-sec">
+        <button class="btn fantasma" id="btnAuto" type="button" aria-pressed="false" title="Apresentação automática (A)">Auto: desligado</button>
+        <button class="btn fantasma" id="btnTela" type="button" title="Tela cheia (F)">Tela cheia</button>
+      </div>
+    </div>
+
+    <nav class="dots" id="dots" aria-label="Capítulos"></nav>
+
+    <footer class="rodape">
+      <span><kbd>Espaço</kbd> cortina</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> cenas</span>
+      <span><kbd>A</kbd> auto</span>
+      <span><kbd>F</kbd> tela cheia</span>
+      <span class="aviso-offline" id="avisoOffline" hidden>modo offline: usando o roteiro embutido</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       Roteiro embutido: usado apenas quando personagens.json
+       não pode ser lido (ex.: abrindo o arquivo direto, via file://).
+       ========================================================= -->
+  <script type="application/json" id="dadosEmbutidos">{
+  "titulo": "Úrsula",
+  "autora": "Maria Firmina dos Reis",
+  "disciplina": "Literatura Brasileira I",
+  "trabalho": "Trabalho 02",
+  "elenco": {
+    "Úrsula": { "arquivo": "assets/personagens/personagem-01.webp" },
+    "Tancredo": {
+      "arquivo": "assets/personagens/personagem-02.webp",
+      "variantes": { "2": "assets/personagens/personagem-02b.webp" }
+    },
+    "Túlio": { "arquivo": "assets/personagens/personagem-03.webp" },
+    "Suzana": { "arquivo": "assets/personagens/personagem-04.webp" },
+    "Luiza B.": { "arquivo": "assets/personagens/personagem-05.webp" },
+    "pais do Tancredo": { "arquivo": "assets/personagens/personagem-06.webp" },
+    "Adelaide": { "arquivo": "assets/personagens/personagem-07.webp" },
+    "comendador": { "arquivo": "assets/personagens/personagem-08.webp" },
+    "feitor branco": { "arquivo": "assets/personagens/personagem-09.webp" },
+    "capangas": { "arquivo": "assets/personagens/personagem-10.webp" },
+    "sacerdote": { "arquivo": "assets/personagens/personagem-11.webp" },
+    "Frei Luís de Santa Úrsula": { "arquivo": "assets/personagens/personagem-12.webp" }
+  },
+  "capitulos": [
+    {
+      "index": 1,
+      "nome": "Prólogo",
+      "personagens": []
+    },
+    {
+      "index": 2,
+      "nome": "Capítulo 1 – Duas almas generosas",
+      "personagens": [
+        "Tancredo",
+        "Túlio"
+      ]
+    },
+    {
+      "index": 3,
+      "nome": "Capítulo 2 – O delírio",
+      "personagens": [
+        "Tancredo",
+        "Túlio",
+        "Úrsula",
+        "Luiza B.",
+        "Adelaide"
+      ]
+    },
+    {
+      "index": 4,
+      "nome": "Capítulo 3 – Declaração de amor",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Túlio",
+        "Luiza B."
+      ]
+    },
+    {
+      "index": 5,
+      "nome": "Capítulo 4 – A primeira impressão",
+      "personagens": [
+        "Tancredo",
+        "Úrsula"
+      ]
+    },
+    {
+      "index": 6,
+      "nome": "Capítulo 5 – A entrevista",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Luiza B.",
+        "pais do Tancredo"
+      ]
+    },
+    {
+      "index": 7,
+      "nome": "Capítulo 6 – A despedida",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Túlio",
+        "Luiza B.",
+        "Suzana"
+      ]
+    },
+    {
+      "index": 8,
+      "nome": "Capítulo 7 – Adelaide",
+      "personagens": [
+        "Tancredo",
+        "Adelaide",
+        "pais do Tancredo"
+      ],
+      "cenas": [
+        {
+          "arquivo": "assets/cenas/cena1.webp",
+          "legenda": "Adelaide, no esplendor do salão — o amor que Tancredo deixou para trás."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "nome": "Capítulo 8 – Luíza B.",
+      "personagens": [
+        "Luiza B.",
+        "Úrsula",
+        "Tancredo",
+        "comendador"
+      ]
+    },
+    {
+      "index": 10,
+      "nome": "Capítulo 9 – A preta Susana",
+      "personagens": [
+        "Suzana",
+        "Túlio",
+        "Úrsula"
+      ],
+      "cenas": [
+        {
+          "arquivo": "assets/cenas/cena2.webp",
+          "legenda": "Suzana e a lembrança da África livre — a terra que nunca voltou a ver."
+        },
+        {
+          "arquivo": "assets/cenas/cena3.webp",
+          "legenda": "O porão do navio negreiro — a travessia que arrancou Suzana de sua terra."
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "nome": "Capítulo 10 – A mata",
+      "personagens": [
+        "Úrsula",
+        "comendador",
+        "Tancredo"
+      ]
+    },
+    {
+      "index": 12,
+      "nome": "Capítulo 11 – O derradeiro adeus",
+      "personagens": [
+        "Úrsula",
+        "Luiza B.",
+        "Suzana",
+        "comendador"
+      ]
+    },
+    {
+      "index": 13,
+      "nome": "Capítulo 12 – Foge!",
+      "personagens": [
+        "Luiza B.",
+        "Úrsula",
+        "comendador"
+      ]
+    },
+    {
+      "index": 14,
+      "nome": "Capítulo 13 – O cemitério de Santa Cruz",
+      "personagens": [
+        "Úrsula",
+        "comendador",
+        "Suzana"
+      ]
+    },
+    {
+      "index": 15,
+      "nome": "Capítulo 14 – O regresso",
+      "personagens": [
+        "Tancredo",
+        "Túlio",
+        "Suzana",
+        "Úrsula"
+      ]
+    },
+    {
+      "index": 16,
+      "nome": "Capítulo 15 – O convento de ***",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Túlio"
+      ]
+    },
+    {
+      "index": 17,
+      "nome": "Capítulo 16 – O comendador Fernando P.",
+      "personagens": [
+        "comendador",
+        "feitor branco",
+        "Suzana",
+        "sacerdote"
+      ]
+    },
+    {
+      "index": 18,
+      "nome": "Capítulo 17 – Túlio",
+      "personagens": [
+        "Túlio",
+        "comendador",
+        "capangas"
+      ]
+    },
+    {
+      "index": 19,
+      "nome": "Capítulo 18 – A dedicação",
+      "personagens": [
+        "Tancredo",
+        "Túlio",
+        "Úrsula",
+        "comendador",
+        "capangas"
+      ]
+    },
+    {
+      "index": 20,
+      "nome": "Capítulo 19 – O despertar",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "comendador",
+        "capangas",
+        "Túlio"
+      ]
+    },
+    {
+      "index": 21,
+      "nome": "Capítulo 20 – A louca",
+      "personagens": [
+        "Úrsula",
+        "comendador",
+        "sacerdote"
+      ]
+    },
+    {
+      "index": 22,
+      "nome": "Epílogo",
+      "personagens": [
+        "comendador",
+        "Frei Luís de Santa Úrsula",
+        "sacerdote",
+        "Suzana"
+      ]
+    }
+  ]
+}
+</script>
+
+  <script>
+    "use strict";
+
+    /* =========================================================
+       CONFIGURAÇÃO
+       ========================================================= */
+    const CONFIG = {
+      jsonPath: "personagens.json",
+      duracaoCortina: 1500,   // ms - igual a --dur-cortina
+      pausaTroca: 240,        // respiro entre fechar e abrir
+      intervaloAuto: 5200     // ms com a cortina aberta no modo auto
+    };
+
+    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DURACAO = reduzirMovimento ? 1 : CONFIG.duracaoCortina;
+    document.documentElement.style.setProperty("--dur-cortina", DURACAO + "ms");
+
+    /* =========================================================
+       ESTADO
+       ========================================================= */
+    const estado = {
+      dados: null,
+      paineis: [],
+      capitulos: [],
+      atual: 0,
+      aberta: false,
+      ocupado: true,
+      auto: false,
+      timer: null
+    };
+
+    /* =========================================================
+       ELEMENTOS
+       ========================================================= */
+    const el = {
+      palco: document.getElementById("palco"),
+      conteudo: document.getElementById("conteudo"),
+      dica: document.getElementById("dica"),
+      obra: document.getElementById("obra"),
+      autora: document.getElementById("autora"),
+      disciplina: document.getElementById("disciplina"),
+      trabalho: document.getElementById("trabalho"),
+      selo: document.getElementById("selo"),
+      tipo: document.getElementById("tipo"),
+      tituloPainel: document.getElementById("tituloPainel"),
+      detalhe: document.getElementById("detalhe"),
+      btnCortina: document.getElementById("btnCortina"),
+      btnAnterior: document.getElementById("btnAnterior"),
+      btnProximo: document.getElementById("btnProximo"),
+      btnAuto: document.getElementById("btnAuto"),
+      btnTela: document.getElementById("btnTela"),
+      dots: document.getElementById("dots"),
+      avisoOffline: document.getElementById("avisoOffline")
+    };
+
+    /* =========================================================
+       UTILIDADES
+       ========================================================= */
+    const aguardar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function limparTimer() {
+      if (estado.timer) {
+        clearTimeout(estado.timer);
+        estado.timer = null;
+      }
+    }
+
+    function carregarImagem(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(false);
+        const img = new Image();
+        const fim = setTimeout(() => resolve(false), 5000);
+        img.onload = () => { clearTimeout(fim); resolve(true); };
+        img.onerror = () => { clearTimeout(fim); resolve(false); };
+        img.src = src;
+      });
+    }
+
+    /* =========================================================
+       MONTAGEM DOS QUADROS
+       ========================================================= */
+    function resolverPersonagem(nome, capitulo) {
+      const info = (estado.dados && estado.dados.elenco && estado.dados.elenco[nome]) || {};
+      const chave = String(capitulo && capitulo.index != null ? capitulo.index : "");
+      const variante = info.variantes && info.variantes[chave];
+      return {
+        nome: nome,
+        papel: info.papel || "",
+        arquivo: variante || info.arquivo || ""
+      };
+    }
+
+    function montarPaineis(dados) {
+      const paineis = [];
+      const capitulos = Array.isArray(dados.capitulos) ? dados.capitulos : [];
+
+      capitulos.forEach((cap) => {
+        const elenco = (Array.isArray(cap.personagens) ? cap.personagens : [])
+          .map((nome) => resolverPersonagem(nome, cap));
+
+        paineis.push({
+          tipo: elenco.length ? "elenco" : "cartaz",
+          capitulo: cap,
+          elenco: elenco
+        });
+
+        const cenas = Array.isArray(cap.cenas)
+          ? cap.cenas
+          : (cap.cena ? [{ arquivo: cap.cena, legenda: cap.cenaLegenda || "" }] : []);
+
+        cenas.forEach((cena) => {
+          paineis.push({
+            tipo: "quadro",
+            capitulo: cap,
+            cena: cena
+          });
+        });
+      });
+
+      estado.capitulos = capitulos;
+      estado.paineis = paineis;
+    }
+
+    /* =========================================================
+       RENDERIZAÇÃO
+       ========================================================= */
+    function renderizarElenco(painel) {
+      const n = painel.elenco.length;
+      const sobreposicao = n >= 5 ? 0.38 : n >= 4 ? 0.26 : n >= 3 ? 0.12 : 0.06;
+      const largura = Math.min(0.36, 0.92 / (n - (n - 1) * sobreposicao));
+      const centro = (n - 1) / 2;
+
+      painel.elenco.forEach((personagem, i) => {
+        const figura = document.createElement("figure");
+        figura.className = "figura";
+        figura.style.width = (largura * 100).toFixed(2) + "%";
+        if (i > 0) figura.style.marginLeft = (-largura * sobreposicao * 100).toFixed(2) + "%";
+        figura.style.zIndex = String(60 - Math.round(Math.abs(i - centro) * 4));
+        figura.title = personagem.nome;
+
+        if (personagem.arquivo) {
+          const img = document.createElement("img");
+          img.src = personagem.arquivo;
+          img.alt = "Personagem " + personagem.nome;
+          img.draggable = false;
+          img.decoding = "async";
+          img.addEventListener("error", () => {
+            figura.classList.add("sem-imagem");
+            figura.textContent = personagem.nome;
+            img.remove();
+          });
+          figura.appendChild(img);
+        } else {
+          figura.classList.add("sem-imagem");
+          figura.textContent = personagem.nome;
+        }
+
+        el.conteudo.appendChild(figura);
+      });
+    }
+
+    function renderizarQuadro(painel) {
+      const img = document.createElement("img");
+      img.src = painel.cena.arquivo;
+      img.alt = painel.cena.legenda || ("Cena de " + painel.capitulo.nome);
+      img.decoding = "async";
+      el.conteudo.appendChild(img);
+    }
+
+    function renderizarCartaz(painel) {
+      const cap = painel.capitulo;
+      const titulo = (estado.dados && estado.dados.titulo) || "Úrsula";
+      const autora = (estado.dados && estado.dados.autora) || "";
+
+      el.conteudo.innerHTML =
+        '<span class="sobre">' + escapar(autora) + "</span>" +
+        '<h2 class="nome-obra">' + escapar(titulo) + "</h2>" +
+        '<div class="filete"></div>' +
+        '<p class="cap-nome">' + escapar(cap.nome || "") + "</p>";
+    }
+
+    function escapar(texto) {
+      return String(texto == null ? "" : texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderizarPlaca(painel) {
+      const cap = painel.capitulo;
+      const total = estado.capitulos.length;
+      const indice = cap.index != null ? cap.index : 1;
+
+      el.selo.textContent = "Parte " + indice + " de " + total;
+
+      if (painel.tipo === "quadro") {
+        el.tipo.textContent = "Quadro final";
+        el.tituloPainel.textContent = cap.nome || "";
+        el.detalhe.textContent = (painel.cena && painel.cena.legenda) || "";
+      } else if (painel.tipo === "elenco") {
+        el.tipo.textContent = "Elenco";
+        el.tituloPainel.textContent = cap.nome || "";
+        el.detalhe.textContent = "Elenco: " + painel.elenco.map((p) => p.nome).join(" · ");
+      } else {
+        el.tipo.textContent = "Prólogo";
+        el.tituloPainel.textContent = (estado.dados && estado.dados.titulo) || (cap.nome || "");
+        el.detalhe.textContent = "";
+      }
+    }
+
+    function renderizarDots() {
+      el.dots.innerHTML = "";
+      if (estado.capitulos.length <= 1) return;
+
+      const capituloAtual = estado.paineis[estado.atual]
+        ? estado.paineis[estado.atual].capitulo
+        : null;
+
+      estado.capitulos.forEach((cap, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot";
+        b.textContent = String(cap.index != null ? cap.index : i + 1);
+        b.title = cap.nome || ("Parte " + (i + 1));
+        b.setAttribute("aria-label", b.title);
+        if (cap === capituloAtual) b.setAttribute("aria-current", "true");
+
+        b.addEventListener("click", () => {
+          const destino = estado.paineis.findIndex((p) => p.capitulo === cap);
+          if (destino >= 0) irPara(destino);
+        });
+
+        el.dots.appendChild(b);
+      });
+    }
+
+    function renderizarTudo() {
+      const painel = estado.paineis[estado.atual];
+      if (!painel) return;
+
+      el.conteudo.innerHTML = "";
+      el.conteudo.className = "conteudo " + painel.tipo;
+
+      if (painel.tipo === "elenco") renderizarElenco(painel);
+      else if (painel.tipo === "quadro") renderizarQuadro(painel);
+      else renderizarCartaz(painel);
+
+      renderizarPlaca(painel);
+      renderizarDots();
+      atualizarControles();
+    }
+
+    function atualizarControles() {
+      const painel = estado.paineis[estado.atual];
+
+      el.btnCortina.textContent = estado.aberta ? "Fechar cortina" : "Abrir cortina";
+      el.btnCortina.setAttribute("aria-expanded", String(estado.aberta));
+      el.btnCortina.disabled = estado.ocupado;
+
+      el.btnAnterior.disabled = estado.ocupado || estado.atual <= 0;
+      el.btnProximo.disabled = estado.ocupado || estado.atual >= estado.paineis.length - 1;
+
+      el.btnAuto.textContent = estado.auto ? "Auto: ligado" : "Auto: desligado";
+      el.btnAuto.setAttribute("aria-pressed", String(estado.auto));
+      el.btnAuto.disabled = estado.ocupado && !estado.auto;
+
+      el.dots.querySelectorAll(".dot").forEach((b) => { b.disabled = estado.ocupado; });
+
+      el.dica.style.visibility = (estado.aberta || estado.ocupado) ? "hidden" : "visible";
+      if (painel) {
+        el.palco.setAttribute(
+          "aria-label",
+          (painel.capitulo.nome || "") + (painel.tipo === "quadro" ? " — quadro final" : "")
+        );
+      }
+    }
+
+    /* =========================================================
+       CORTINA
+       ========================================================= */
+    function abrirCortina() {
+      if (estado.aberta) return Promise.resolve();
+      estado.aberta = true;
+      el.palco.classList.add("aberto");
+      atualizarControles();
+      return aguardar(DURACAO);
+    }
+
+    function fecharCortina() {
+      if (!estado.aberta) return Promise.resolve();
+      estado.aberta = false;
+      el.palco.classList.remove("aberto");
+      atualizarControles();
+      return aguardar(DURACAO);
+    }
+
+    async function alternarCortina() {
+      if (estado.ocupado) return;
+      estado.ocupado = true;
+      atualizarControles();
+
+      if (estado.aberta) {
+        await fecharCortina();
+        pararAuto();            // fechar na mão pausa a apresentação automática
+      } else {
+        await preloadPainel(estado.paineis[estado.atual]);
+        await abrirCortina();
+        agendarAuto();
+      }
+
+      estado.ocupado = false;
+      atualizarControles();
+    }
+
+    /* =========================================================
+       NAVEGAÇÃO (sempre com cortina fechando e abrindo)
+       ========================================================= */
+    async function irPara(destino) {
+      if (estado.ocupado) return;
+      if (destino < 0 || destino >= estado.paineis.length) return;
+      if (destino === estado.atual && estado.aberta) return;
+
+      estado.ocupado = true;
+      atualizarControles();
+      limparTimer();
+
+      // 1. fecha a cortina (se estiver aberta)
+      if (estado.aberta) await fecharCortina();
+
+      // 2. troca o quadro escondido pela cortina
+      estado.atual = destino;
+      renderizarTudo();
+      await preloadPainel(estado.paineis[destino]);
+      await aguardar(CONFIG.pausaTroca);
+
+      // 3. abre para revelar o novo quadro
+      await abrirCortina();
+
+      estado.ocupado = false;
+      atualizarControles();
+      agendarAuto();
+    }
+
+    function preloadPainel(painel) {
+      if (!painel) return Promise.resolve();
+      const fontes = [];
+      if (painel.tipo === "elenco") {
+        painel.elenco.forEach((p) => { if (p.arquivo) fontes.push(p.arquivo); });
+      } else if (painel.tipo === "quadro" && painel.cena) {
+        fontes.push(painel.cena.arquivo);
+      }
+      return Promise.all(fontes.map(carregarImagem));
+    }
+
+    function proximo() {
+      if (estado.atual < estado.paineis.length - 1) irPara(estado.atual + 1);
+    }
+
+    function anterior() {
+      if (estado.atual > 0) irPara(estado.atual - 1);
+    }
+
+    /* =========================================================
+       MODO AUTOMÁTICO
+       ========================================================= */
+    function agendarAuto() {
+      limparTimer();
+      if (!estado.auto) return;
+
+      if (estado.atual >= estado.paineis.length - 1) {
+        pararAuto();
+        return;
+      }
+
+      estado.timer = setTimeout(() => {
+        if (estado.aberta) irPara(estado.atual + 1);
+      }, CONFIG.intervaloAuto);
+    }
+
+    function pararAuto() {
+      estado.auto = false;
+      limparTimer();
+      atualizarControles();
+    }
+
+    async function alternarAuto() {
+      // Permite desligar o auto mesmo durante uma troca de quadro
+      if (estado.auto) {
+        pararAuto();
+        return;
+      }
+      if (estado.ocupado) return;
+
+      estado.auto = true;
+      atualizarControles();
+
+      if (!estado.aberta) {
+        estado.ocupado = true;
+        atualizarControles();
+        await preloadPainel(estado.paineis[estado.atual]);
+        await abrirCortina();
+        estado.ocupado = false;
+        atualizarControles();
+      }
+
+      agendarAuto();
+    }
+
+    /* =========================================================
+       CARREGAMENTO DOS DADOS
+       ========================================================= */
+    async function carregarDados() {
+      try {
+        const resposta = await fetch(CONFIG.jsonPath + "?v=" + Date.now(), { cache: "no-store" });
+        if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+        const dados = await resposta.json();
+        if (!dados || !Array.isArray(dados.capitulos)) throw new Error("formato inválido");
+        return { dados: dados, offline: false };
+      } catch (erro) {
+        console.warn("personagens.json indisponível, usando o roteiro embutido.", erro);
+        const bruto = document.getElementById("dadosEmbutidos").textContent;
+        return { dados: JSON.parse(bruto), offline: true };
+      }
+    }
+
+    function aplicarDados(dados) {
+      estado.dados = dados;
+
+      if (dados.titulo) el.obra.textContent = dados.titulo;
+      if (dados.autora) el.autora.textContent = dados.autora;
+      if (dados.disciplina) el.disciplina.textContent = dados.disciplina;
+      if (dados.trabalho) el.trabalho.textContent = dados.trabalho;
+
+      montarPaineis(dados);
+      estado.atual = 0;
+      renderizarTudo();
+    }
+
+    function preloadGeral() {
+      const fontes = new Set();
+      (estado.dados.elenco ? Object.values(estado.dados.elenco) : []).forEach((info) => {
+        if (!info) return;
+        if (info.arquivo) fontes.add(info.arquivo);
+        if (info.variantes) Object.values(info.variantes).forEach((v) => fontes.add(v));
+      });
+      estado.capitulos.forEach((cap) => {
+        (cap.cenas || []).forEach((c) => fontes.add(c.arquivo));
+        if (cap.cena) fontes.add(cap.cena);
+      });
+      fontes.forEach((src) => { const img = new Image(); img.src = src; });
+    }
+
+    /* =========================================================
+       EVENTOS
+       ========================================================= */
+    el.btnCortina.addEventListener("click", alternarCortina);
+    el.btnProximo.addEventListener("click", proximo);
+    el.btnAnterior.addEventListener("click", anterior);
+    el.btnAuto.addEventListener("click", alternarAuto);
+    el.btnTela.addEventListener("click", alternarTelaCheia);
+
+    el.palco.addEventListener("click", () => {
+      if (!estado.ocupado) alternarCortina();
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      const alvo = ev.target;
+      if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable)) return;
+
+      switch (ev.key) {
+        case " ":
+        case "Enter":
+          if (alvo && alvo.tagName === "BUTTON") return; // deixa o botão agir
+          ev.preventDefault();
+          alternarCortina();
+          break;
+        case "ArrowRight":
+        case "PageDown":
+          ev.preventDefault();
+          proximo();
+          break;
+        case "ArrowLeft":
+        case "PageUp":
+          ev.preventDefault();
+          anterior();
+          break;
+        case "a":
+        case "A":
+          ev.preventDefault();
+          alternarAuto();
+          break;
+        case "f":
+        case "F":
+          ev.preventDefault();
+          alternarTelaCheia();
+          break;
+        case "Home":
+          ev.preventDefault();
+          irPara(0);
+          break;
+        case "End":
+          ev.preventDefault();
+          irPara(estado.paineis.length - 1);
+          break;
+      }
+    });
+
+    async function alternarTelaCheia() {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (erro) {
+        console.warn("Tela cheia indisponível.", erro);
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      el.btnTela.textContent = document.fullscreenElement ? "Sair da tela" : "Tela cheia";
+    });
+
+    /* =========================================================
+       INICIALIZAÇÃO
+       ========================================================= */
+    (async function iniciar() {
+      const { dados, offline } = await carregarDados();
+      if (offline) el.avisoOffline.hidden = false;
+      aplicarDados(dados);
+      preloadGeral();
+      await preloadPainel(estado.paineis[0]);
+      estado.ocupado = false;
+      atualizarControles();
+    })();
+  </script>
+</body>
+</html>
