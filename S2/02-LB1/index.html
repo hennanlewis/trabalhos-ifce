@@ -83,7 +83,12 @@
   /* ================= PALCO ================= */
   .teatro {
     width: min(96vw, calc((100dvh - 48px) * 16 / 9), 1560px);
+    cursor: pointer;
   }
+
+  .teatro.voltar { cursor: w-resize; }
+
+  .teatro.avancar { cursor: e-resize; }
 
   .moldura {
     padding: clamp(5px, .7vw, 10px);
@@ -1542,12 +1547,20 @@
       alternarMenu();
     });
 
-    // clique fora do painel fecha o menu (e não mexe na cortina)
-    document.addEventListener("click", (ev) => {
-      if (!menu.aberto) return;
-      if (el.painelUi.contains(ev.target) || el.btnMenu.contains(ev.target)) return;
-      definirMenu(false);
-    });
+    let clicouForaDoMenu = false;
+
+    document.addEventListener(
+      "click",
+      (ev) => {
+        if (!menu.aberto) return;
+        if (el.painelUi.contains(ev.target) || el.btnMenu.contains(ev.target)) return;
+        // este clique só fecha o menu; o palco não deve navegar junto
+        clicouForaDoMenu = true;
+        definirMenu(false);
+        setTimeout(() => { clicouForaDoMenu = false; }, 0);
+      },
+      true
+    );
 
     el.btnCortina.addEventListener("click", alternarCortina);
     el.btnProximo.addEventListener("click", proximo);
@@ -1555,12 +1568,34 @@
     el.btnAuto.addEventListener("click", alternarAuto);
     el.btnTela.addEventListener("click", alternarTelaCheia);
 
-    el.palco.addEventListener("click", () => {
-      if (menu.aberto) {
-        definirMenu(false);
+    // clique no teatro: metade direita = próxima cena, metade esquerda = anterior
+    const teatro = document.querySelector(".teatro");
+
+    el.palco.addEventListener("click", (ev) => {
+      // clique que apenas fechou o menu não navega
+      if (clicouForaDoMenu) {
+        clicouForaDoMenu = false;
         return;
       }
-      if (!estado.ocupado) alternarCortina();
+      if (menu.aberto) return;
+      if (estado.ocupado) return;
+
+      const caixa = el.palco.getBoundingClientRect();
+      const noMeio = caixa.left + caixa.width / 2;
+      if (ev.clientX < noMeio) anterior();
+      else proximo();
+    });
+
+    // cursor indicando o lado que avança/volta
+    teatro.addEventListener("pointermove", (ev) => {
+      const caixa = el.palco.getBoundingClientRect();
+      const avancar = ev.clientX >= caixa.left + caixa.width / 2;
+      teatro.classList.toggle("avancar", avancar);
+      teatro.classList.toggle("voltar", !avancar);
+    });
+
+    teatro.addEventListener("pointerleave", () => {
+      teatro.classList.remove("avancar", "voltar");
     });
 
     document.addEventListener("keydown", (ev) => {
