@@ -154,8 +154,8 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: 6.2%;
-    padding-top: 6%;
+    padding-bottom: 3.4%;
+    padding-top: 14%;
   }
 
   .figura {
@@ -342,6 +342,50 @@
   }
 
   .palco.aberto .dica { opacity: 0; transition-delay: 0s; }
+
+  /* Letreiro do capítulo: fica sob as cortinas móveis (z-index menor que 30) */
+  .letreiro {
+    position: absolute;
+    z-index: 28;
+    left: 50%;
+    top: 3.2%;
+    transform: translateX(-50%);
+    max-width: 62%;
+    padding: .45em 1.6em;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: .9em;
+    border: 1px solid rgba(217, 178, 106, .38);
+    border-radius: 3px;
+    background: linear-gradient(180deg, rgba(14, 6, 7, .82), rgba(8, 3, 4, .9));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 226, 170, .1);
+    backdrop-filter: blur(3px);
+    color: var(--ouro-claro);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .6s ease;
+  }
+
+  .letreiro-num {
+    font-family: "Cinzel", serif;
+    font-size: clamp(.5rem, 1vw, .72rem);
+    letter-spacing: .18em;
+    color: var(--ouro);
+    opacity: .9;
+    flex: 0 0 auto;
+  }
+
+  .letreiro-nome {
+    font-family: "Cinzel", serif;
+    font-size: clamp(.62rem, 1.35vw, .95rem);
+    letter-spacing: .08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* com a cortina fechada, a faixa some (não lê o próximo capítulo) */
+  .palco:not(.aberto) .letreiro { opacity: 0; }
 
   @keyframes pulsar {
     0%, 100% { opacity: .55; }
@@ -756,6 +800,11 @@
         <div class="cortina esq" aria-hidden="true"></div>
         <div class="cortina dir" aria-hidden="true"></div>
 
+        <div class="letreiro" id="letreiro" aria-hidden="true">
+          <span class="letreiro-nome"></span>
+          <span class="letreiro-num"></span>
+        </div>
+
         <div class="dica" id="dica">toque para abrir a cortina</div>
       </div>
     </div>
@@ -1082,6 +1131,9 @@
 
     const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const DURACAO = reduzirMovimento ? 1 : CONFIG.duracaoCortina;
+
+    // largura fixa do cartão de personagem (a mesma do quadro com 5 no capítulo 2)
+    const LARGURA_QUADRO = 0.36;
     document.documentElement.style.setProperty("--dur-cortina", DURACAO + "ms");
 
     /* =========================================================
@@ -1105,6 +1157,7 @@
       palco: document.getElementById("palco"),
       conteudo: document.getElementById("conteudo"),
       dica: document.getElementById("dica"),
+      letreiro: document.getElementById("letreiro"),
       obra: document.getElementById("obra"),
       autora: document.getElementById("autora"),
       disciplina: document.getElementById("disciplina"),
@@ -1197,15 +1250,24 @@
        ========================================================= */
     function renderizarElenco(painel) {
       const n = painel.elenco.length;
-      const sobreposicao = n >= 5 ? 0.38 : n >= 4 ? 0.26 : n >= 3 ? 0.12 : 0.06;
-      const largura = Math.min(0.36, 0.92 / (n - (n - 1) * sobreposicao));
       const centro = (n - 1) / 2;
+
+      // mesma largura em todos os quadros (a do capítulo com 5 personagens);
+      // só reduz se o grupo não couber no palco
+      const sobreposicao = n >= 5 ? 0.38 : n >= 4 ? 0.26 : n >= 3 ? 0.12 : 0.06;
+      let largura = LARGURA_QUADRO;
+      let sobreposicaoUsada = sobreposicao;
+      if (LARGURA_QUADRO * (n - (n - 1) * sobreposicao) > 0.92) {
+        const escala = 0.92 / (n * LARGURA_QUADRO - (n - 1) * largura * sobreposicao);
+        largura = LARGURA_QUADRO * escala;
+        sobreposicaoUsada = sobreposicao * escala;
+      }
 
       painel.elenco.forEach((personagem, i) => {
         const figura = document.createElement("figure");
         figura.className = "figura";
         figura.style.width = (largura * 100).toFixed(2) + "%";
-        if (i > 0) figura.style.marginLeft = (-largura * sobreposicao * 100).toFixed(2) + "%";
+        if (i > 0) figura.style.marginLeft = (-largura * sobreposicaoUsada * 100).toFixed(2) + "%";
         figura.style.zIndex = String(60 - Math.round(Math.abs(i - centro) * 4));
         figura.title = personagem.nome;
 
@@ -1264,6 +1326,11 @@
       const indice = cap.index != null ? cap.index : 1;
 
       el.selo.textContent = "Parte " + indice + " de " + total;
+
+      // faixa fixa sobre o palco, sob as cortinas móveis
+      el.letreiro.querySelector(".letreiro-num").textContent =
+        indice + " / " + total;
+      el.letreiro.querySelector(".letreiro-nome").textContent = cap.nome || "";
 
       if (painel.tipo === "quadro") {
         el.tipo.textContent = "Quadro final";
