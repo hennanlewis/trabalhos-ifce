@@ -161,14 +161,15 @@
   .figura {
     position: relative;
     flex: 0 0 auto;
+    width: auto;
     margin: 0;
-    transform: translateZ(0);
   }
 
-  .figura img {
+  /* cartões de personagem: mesma altura em todos os capítulos, sem cortes */
+  .conteudo.elenco .figura img {
     display: block;
-    width: 100%;
-    height: auto;
+    height: var(--altura-figura, 200px);
+    width: auto;
     border-radius: 2px;
     box-shadow:
       0 10px 26px rgba(0, 0, 0, .62),
@@ -180,6 +181,7 @@
   }
 
   .figura.sem-imagem {
+    height: var(--altura-figura, auto);
     aspect-ratio: 1;
     display: grid;
     place-items: center;
@@ -1132,8 +1134,8 @@
     const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const DURACAO = reduzirMovimento ? 1 : CONFIG.duracaoCortina;
 
-    // largura fixa do cartão de personagem (a mesma do quadro com 5 no capítulo 2)
-    const LARGURA_QUADRO = 0.36;
+    // altura de referência de todos os cartões de personagem (a do capítulo 2)
+    const ALTURA_FIGURA = 200;
     document.documentElement.style.setProperty("--dur-cortina", DURACAO + "ms");
 
     /* =========================================================
@@ -1248,26 +1250,14 @@
     /* =========================================================
        RENDERIZAÇÃO
        ========================================================= */
+    /* Todos os cartões têm a mesma altura (ALTURA_FIGURA); a sobreposição
+       depende só do número de personagens. */
     function renderizarElenco(painel) {
-      const n = painel.elenco.length;
-      const centro = (n - 1) / 2;
-
-      // mesma largura em todos os quadros (a do capítulo com 5 personagens);
-      // só reduz se o grupo não couber no palco
-      const sobreposicao = n >= 5 ? 0.38 : n >= 4 ? 0.26 : n >= 3 ? 0.12 : 0.06;
-      let largura = LARGURA_QUADRO;
-      let sobreposicaoUsada = sobreposicao;
-      if (LARGURA_QUADRO * (n - (n - 1) * sobreposicao) > 0.92) {
-        const escala = 0.92 / (n * LARGURA_QUADRO - (n - 1) * largura * sobreposicao);
-        largura = LARGURA_QUADRO * escala;
-        sobreposicaoUsada = sobreposicao * escala;
-      }
+      const centro = (painel.elenco.length - 1) / 2;
 
       painel.elenco.forEach((personagem, i) => {
         const figura = document.createElement("figure");
         figura.className = "figura";
-        figura.style.width = (largura * 100).toFixed(2) + "%";
-        if (i > 0) figura.style.marginLeft = (-largura * sobreposicaoUsada * 100).toFixed(2) + "%";
         figura.style.zIndex = String(60 - Math.round(Math.abs(i - centro) * 4));
         figura.title = personagem.nome;
 
@@ -1384,9 +1374,43 @@
       else if (painel.tipo === "quadro") renderizarQuadro(painel);
       else renderizarCartaz(painel);
 
+      // a altura depende do carregamento das imagens, então recalcula depois
+      ajustarAlturaElenco();
+      Promise.all(
+        [...el.conteudo.querySelectorAll(".figura img")].map((img) =>
+          img.decode ? img.decode().catch(() => {}) : Promise.resolve()
+        )
+      ).then(ajustarAlturaElenco);
+
       renderizarPlaca(painel);
       renderizarDots();
       atualizarControles();
+    }
+
+    /* Todos os cartões têm a mesma altura (ALTURA_FIGURA) e 20px de
+       sobreposição. Só encolhem juntos (todos iguais) se o grupo mais
+       numeroso não couber na largura do palco. */
+    function ajustarAlturaElenco() {
+      const figuras = [...el.conteudo.querySelectorAll(".figura")];
+      if (!figuras.length) return;
+
+      const sobreposicao = 20;
+      const larguraPalco = el.palco.getBoundingClientRect().width || 1;
+
+      // maior grupo do roteiro define a altura usada em todos os capítulos
+      let n = 1;
+      estado.paineis.forEach((p) => {
+        if (p.tipo === "elenco") n = Math.max(n, p.elenco.length);
+      });
+
+      // n cartões de altura h, com 20px de sobreposição, cabem em 94% da largura
+      const alturaQueCabe = (0.94 * larguraPalco + (n - 1) * sobreposicao) / n;
+      const altura = Math.min(ALTURA_FIGURA, alturaQueCabe);
+
+      el.conteudo.style.setProperty("--altura-figura", altura.toFixed(1) + "px");
+      figuras.forEach((figura, i) => {
+        figura.style.marginLeft = i === 0 ? "" : -sobreposicao + "px";
+      });
     }
 
     function atualizarControles() {
@@ -1460,6 +1484,10 @@
       if (destino < 0 || destino >= estado.paineis.length) return;
       if (destino === estado.atual && estado.aberta) return;
 
+      // Com a cortina fechada, o primeiro avanço revela o quadro que já está
+      // no palco (o prólogo); só depois disso o avanço passa de capítulo.
+      if (!estado.aberta && destino > estado.atual) destino = estado.atual;
+
       estado.ocupado = true;
       atualizarControles();
       limparTimer();
@@ -1468,8 +1496,10 @@
       if (estado.aberta) await fecharCortina();
 
       // 2. troca o quadro escondido pela cortina
-      estado.atual = destino;
-      renderizarTudo();
+      if (destino !== estado.atual) {
+        estado.atual = destino;
+        renderizarTudo();
+      }
       await preloadPainel(estado.paineis[destino]);
       await aguardar(CONFIG.pausaTroca);
 
