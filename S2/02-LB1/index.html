@@ -25,13 +25,11 @@
 
   body {
     margin: 0;
+    height: 100dvh;
     min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(8px, 1.3vh, 16px);
-    padding: clamp(10px, 2vh, 26px) clamp(10px, 2vw, 32px);
+    display: grid;
+    place-items: center;
+    padding: clamp(8px, 1.4vh, 18px) clamp(8px, 1.4vw, 22px);
     background:
       radial-gradient(ellipse 70% 55% at 50% -10%, rgba(124, 18, 32, .35), transparent 70%),
       radial-gradient(ellipse 60% 45% at 50% 110%, rgba(217, 178, 106, .07), transparent 70%),
@@ -39,7 +37,7 @@
       #090405;
     color: var(--papel);
     font-family: "Cormorant Garamond", Georgia, serif;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
   /* ================= CABEÇALHO ================= */
@@ -84,13 +82,7 @@
 
   /* ================= PALCO ================= */
   .teatro {
-    width: min(1180px, 94vw);
-  }
-
-  @media (min-aspect-ratio: 4/3) {
-    .teatro {
-      width: min(1180px, 94vw, max(400px, calc((100dvh - 315px) * 16 / 9)));
-    }
+    width: min(96vw, calc((100dvh - 48px) * 16 / 9), 1560px);
   }
 
   .moldura {
@@ -267,8 +259,10 @@
   /* ================= CORTINAS ================= */
   .cortina {
     position: absolute;
-    top: 0;
-    height: 106%;
+    top: -0.2%;
+    /* a arte (942x768) só pinta ~94,7% da altura. Com 113% a parte opaca
+       alcança as bordas de cima e de baixo do palco */
+    height: 113%;
     width: 72%;
     z-index: 30;
     pointer-events: none;
@@ -559,6 +553,158 @@
 
   .aviso-offline[hidden] { display: none; }
 
+  /* ================= MENU (3 PONTINHOS) ================= */
+  .menu-btn {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 200;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 50%;
+    border: 1px solid rgba(217, 178, 106, .45);
+    background: rgba(14, 7, 8, .72);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .15s ease;
+  }
+
+  .menu-btn:hover { border-color: var(--ouro); background: rgba(30, 14, 14, .9); }
+
+  .menu-btn:focus-visible {
+    outline: 2px solid var(--ouro-claro);
+    outline-offset: 3px;
+  }
+
+  .menu-btn span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ouro-claro);
+    box-shadow: 0 0 6px rgba(217, 178, 106, .5);
+  }
+
+  .menu-btn[aria-expanded="true"] {
+    background: rgba(124, 18, 32, .88);
+    border-color: var(--ouro);
+  }
+
+  .painel-ui {
+    position: fixed;
+    top: 68px;
+    right: 14px;
+    z-index: 190;
+    width: min(380px, calc(100vw - 28px));
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(217, 178, 106, .32);
+    background: linear-gradient(180deg, rgba(28, 13, 13, .97), rgba(11, 6, 7, .98));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 226, 170, .08);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(.985);
+    transform-origin: top right;
+    transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+  }
+
+  .painel-ui.aberto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .22s ease, transform .22s ease, visibility 0s;
+  }
+
+  .painel-ui[aria-hidden="true"] { pointer-events: none; }
+
+  .painel-ui::-webkit-scrollbar { width: 8px; }
+  .painel-ui::-webkit-scrollbar-thumb {
+    background: rgba(217, 178, 106, .25);
+    border-radius: 4px;
+  }
+
+  .painel-ui .topo {
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(217, 178, 106, .18);
+  }
+
+  .painel-ui .topo h1 { font-size: 1.35rem; }
+
+  .painel-ui .topo .sub { font-size: .74rem; }
+
+  .painel-ui .interface {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .painel-ui .placa {
+    min-height: 0;
+    gap: 2px;
+  }
+
+  .painel-ui .placa h2 { font-size: 1.15rem; }
+
+  .painel-ui .placa p {
+    max-width: none;
+    font-size: .84rem;
+  }
+
+  .painel-ui .placa .selo { font-size: .6rem; }
+
+  .painel-ui .placa .tipo { font-size: .53rem; }
+
+  .painel-ui .acoes { gap: 8px; }
+
+  .painel-ui .btn {
+    font-size: .66rem;
+    padding: .75em 1em;
+  }
+
+  .painel-ui .btn.principal {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .painel-ui .btn.seta {
+    width: 2.7em;
+    height: 2.7em;
+  }
+
+  .painel-ui .acoes-sec {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+    justify-content: center;
+  }
+
+  .painel-ui .dots { gap: 6px; }
+
+  .painel-ui .dot {
+    width: 24px;
+    height: 24px;
+    font-size: .6rem;
+  }
+
+  .painel-ui .rodape {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: .25em .8em;
+    font-size: .66rem;
+  }
+
   /* ================= RESPONSIVO / MOVIMENTO ================= */
   @media (max-width: 620px) {
     .acoes-sec {
@@ -572,6 +718,14 @@
     .placa p { font-size: .78rem; }
     .cortina { width: 76%; }
     .valance { width: 38%; }
+    .menu-btn { top: 10px; right: 10px; width: 40px; height: 40px; }
+    .painel-ui {
+      top: 58px;
+      right: 10px;
+      width: calc(100vw - 20px);
+      max-height: calc(100dvh - 70px);
+      padding: 16px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -581,17 +735,6 @@
 </style>
 </head>
 <body>
-
-  <header class="topo">
-    <h1 id="obra">Úrsula</h1>
-    <p class="sub">
-      <span id="autora">Maria Firmina dos Reis</span>
-      <span class="ponto">·</span>
-      <span id="disciplina">Literatura Brasileira I</span>
-      <span class="ponto">·</span>
-      <span id="trabalho">Trabalho 02</span>
-    </p>
-  </header>
 
   <main class="teatro">
     <div class="moldura">
@@ -613,37 +756,57 @@
     </div>
   </main>
 
-  <section class="interface">
-    <div class="placa" aria-live="polite">
-      <div class="linha">
-        <span class="selo" id="selo">Abertura</span>
-        <span class="tipo" id="tipo">Prólogo</span>
+  <button class="menu-btn" id="btnMenu" type="button" aria-controls="painelUi" aria-expanded="false" aria-label="Abrir detalhes e controles">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+
+  <aside class="painel-ui" id="painelUi" aria-hidden="true" aria-label="Detalhes e controles do teatro">
+    <header class="topo">
+      <h1 id="obra">Úrsula</h1>
+      <p class="sub">
+        <span id="autora">Maria Firmina dos Reis</span>
+        <span class="ponto">·</span>
+        <span id="disciplina">Literatura Brasileira I</span>
+        <span class="ponto">·</span>
+        <span id="trabalho">Trabalho 02</span>
+      </p>
+    </header>
+
+    <section class="interface">
+      <div class="placa" aria-live="polite">
+        <div class="linha">
+          <span class="selo" id="selo">Abertura</span>
+          <span class="tipo" id="tipo">Prólogo</span>
+        </div>
+        <h2 id="tituloPainel">Úrsula</h2>
+        <p id="detalhe"></p>
       </div>
-      <h2 id="tituloPainel">Úrsula</h2>
-      <p id="detalhe"></p>
-    </div>
 
-    <div class="acoes">
-      <button class="btn seta fantasma" id="btnAnterior" type="button" aria-label="Cena anterior" title="Cena anterior (←)">‹</button>
-      <button class="btn principal" id="btnCortina" type="button" aria-expanded="false">Abrir cortina</button>
-      <button class="btn seta fantasma" id="btnProximo" type="button" aria-label="Próxima cena" title="Próxima cena (→)">›</button>
+      <div class="acoes">
+        <button class="btn seta fantasma" id="btnAnterior" type="button" aria-label="Cena anterior" title="Cena anterior (←)">‹</button>
+        <button class="btn principal" id="btnCortina" type="button" aria-expanded="false">Abrir cortina</button>
+        <button class="btn seta fantasma" id="btnProximo" type="button" aria-label="Próxima cena" title="Próxima cena (→)">›</button>
 
-      <div class="acoes-sec">
-        <button class="btn fantasma" id="btnAuto" type="button" aria-pressed="false" title="Apresentação automática (A)">Auto: desligado</button>
-        <button class="btn fantasma" id="btnTela" type="button" title="Tela cheia (F)">Tela cheia</button>
+        <div class="acoes-sec">
+          <button class="btn fantasma" id="btnAuto" type="button" aria-pressed="false" title="Apresentação automática (A)">Auto: desligado</button>
+          <button class="btn fantasma" id="btnTela" type="button" title="Tela cheia (F)">Tela cheia</button>
+        </div>
       </div>
-    </div>
 
-    <nav class="dots" id="dots" aria-label="Capítulos"></nav>
+      <nav class="dots" id="dots" aria-label="Capítulos"></nav>
 
-    <footer class="rodape">
-      <span><kbd>Espaço</kbd> cortina</span>
-      <span><kbd>←</kbd> <kbd>→</kbd> cenas</span>
-      <span><kbd>A</kbd> auto</span>
-      <span><kbd>F</kbd> tela cheia</span>
-      <span class="aviso-offline" id="avisoOffline" hidden>modo offline: usando o roteiro embutido</span>
-    </footer>
-  </section>
+      <footer class="rodape">
+        <span><kbd>Espaço</kbd> cortina</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> cenas</span>
+        <span><kbd>A</kbd> auto</span>
+        <span><kbd>F</kbd> tela cheia</span>
+        <span><kbd>M</kbd> menu</span>
+        <span class="aviso-offline" id="avisoOffline" hidden>modo offline: usando o roteiro embutido</span>
+      </footer>
+    </section>
+  </aside>
 
   <!-- =========================================================
        Roteiro embutido: usado apenas quando personagens.json
@@ -951,7 +1114,9 @@
       btnAuto: document.getElementById("btnAuto"),
       btnTela: document.getElementById("btnTela"),
       dots: document.getElementById("dots"),
-      avisoOffline: document.getElementById("avisoOffline")
+      avisoOffline: document.getElementById("avisoOffline"),
+      btnMenu: document.getElementById("btnMenu"),
+      painelUi: document.getElementById("painelUi")
     };
 
     /* =========================================================
@@ -1355,6 +1520,35 @@
     /* =========================================================
        EVENTOS
        ========================================================= */
+    const menu = { aberto: false };
+
+    function definirMenu(aberto) {
+      menu.aberto = aberto;
+      el.painelUi.classList.toggle("aberto", aberto);
+      el.painelUi.setAttribute("aria-hidden", String(!aberto));
+      el.btnMenu.setAttribute("aria-expanded", String(aberto));
+      el.btnMenu.setAttribute(
+        "aria-label",
+        aberto ? "Fechar detalhes e controles" : "Abrir detalhes e controles"
+      );
+    }
+
+    function alternarMenu() {
+      definirMenu(!menu.aberto);
+    }
+
+    el.btnMenu.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      alternarMenu();
+    });
+
+    // clique fora do painel fecha o menu (e não mexe na cortina)
+    document.addEventListener("click", (ev) => {
+      if (!menu.aberto) return;
+      if (el.painelUi.contains(ev.target) || el.btnMenu.contains(ev.target)) return;
+      definirMenu(false);
+    });
+
     el.btnCortina.addEventListener("click", alternarCortina);
     el.btnProximo.addEventListener("click", proximo);
     el.btnAnterior.addEventListener("click", anterior);
@@ -1362,6 +1556,10 @@
     el.btnTela.addEventListener("click", alternarTelaCheia);
 
     el.palco.addEventListener("click", () => {
+      if (menu.aberto) {
+        definirMenu(false);
+        return;
+      }
       if (!estado.ocupado) alternarCortina();
     });
 
@@ -1370,6 +1568,17 @@
       if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable)) return;
 
       switch (ev.key) {
+        case "Escape":
+          if (menu.aberto) {
+            ev.preventDefault();
+            definirMenu(false);
+          }
+          break;
+        case "m":
+        case "M":
+          ev.preventDefault();
+          alternarMenu();
+          break;
         case " ":
         case "Enter":
           if (alvo && alvo.tagName === "BUTTON") return; // deixa o botão agir
