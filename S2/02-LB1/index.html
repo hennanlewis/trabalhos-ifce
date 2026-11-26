@@ -1439,12 +1439,13 @@
       atualizarControles();
 
       if (estado.aberta) {
+        limparTimer();
         await fecharCortina();
         pararAuto();            // fechar na mão pausa a apresentação automática
       } else {
         await preloadPainel(estado.paineis[estado.atual]);
         await abrirCortina();
-        agendarAuto();
+        agendarAuto();          // agendarAuto já limpa o timer antes
       }
 
       estado.ocupado = false;
@@ -1638,6 +1639,11 @@
     // clique no teatro: metade direita = próxima cena, metade esquerda = anterior
     const teatro = document.querySelector(".teatro");
 
+    // Dois cliques seguidos (duplo clique) numa cortina fechada avançariam
+    // dois quadros e comeria o prólogo; esse caso ignora o segundo clique.
+    const JANELA_DUPLO_CLIQUE = 350;
+    let ultimoCliqueSegundo = 0;
+
     el.palco.addEventListener("click", (ev) => {
       // clique que apenas fechou o menu não navega
       if (clicouForaDoMenu) {
@@ -1646,6 +1652,11 @@
       }
       if (menu.aberto) return;
       if (estado.ocupado) return;
+
+      const agora = performance.now();
+      const duplo = agora - ultimoCliqueSegundo < JANELA_DUPLO_CLIQUE;
+      ultimoCliqueSegundo = agora;
+      if (duplo) return;
 
       const caixa = el.palco.getBoundingClientRect();
       const noMeio = caixa.left + caixa.width / 2;
