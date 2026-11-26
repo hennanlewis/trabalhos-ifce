@@ -49,9 +49,9 @@
       "index": 4,
       "nome": "Capítulo 3 – Declaração de amor",
       "personagens": [
+        "Túlio",
         "Tancredo",
         "Úrsula",
-        "Túlio",
         "Luiza B."
       ]
     },
@@ -60,7 +60,9 @@
       "nome": "Capítulo 4 – A primeira impressão",
       "personagens": [
         "Tancredo",
-        "Úrsula"
+        "Úrsula",
+        "pais do Tancredo",
+        "Adelaide"
       ]
     },
     {
@@ -68,9 +70,8 @@
       "nome": "Capítulo 5 – A entrevista",
       "personagens": [
         "Tancredo",
-        "Úrsula",
-        "Luiza B.",
-        "pais do Tancredo"
+        "pais do Tancredo",
+        "Adelaide"
       ]
     },
     {
@@ -103,9 +104,9 @@
       "index": 9,
       "nome": "Capítulo 8 – Luíza B.",
       "personagens": [
-        "Luiza B.",
-        "Úrsula",
         "Tancredo",
+        "Úrsula",
+        "Luiza B.",
         "comendador"
       ]
     },
@@ -114,8 +115,7 @@
       "nome": "Capítulo 9 – A preta Susana",
       "personagens": [
         "Suzana",
-        "Túlio",
-        "Úrsula"
+        "Túlio"
       ],
       "cenas": [
         {
@@ -141,9 +141,9 @@
       "index": 12,
       "nome": "Capítulo 11 – O derradeiro adeus",
       "personagens": [
+        "Suzana",
         "Úrsula",
         "Luiza B.",
-        "Suzana",
         "comendador"
       ]
     },
@@ -161,7 +161,7 @@
       "nome": "Capítulo 13 – O cemitério de Santa Cruz",
       "personagens": [
         "Úrsula",
-        "comendador",
+        "Tancredo",
         "Suzana"
       ]
     },
@@ -198,6 +198,8 @@
       "index": 18,
       "nome": "Capítulo 17 – Túlio",
       "personagens": [
+        "Úrsula",
+        "Tancredo",
         "Túlio",
         "comendador",
         "capangas"
@@ -218,11 +220,8 @@
       "index": 20,
       "nome": "Capítulo 19 – O despertar",
       "personagens": [
-        "Tancredo",
         "Úrsula",
-        "comendador",
-        "capangas",
-        "Túlio"
+        "comendador"
       ]
     },
     {
@@ -238,10 +237,7 @@
       "index": 22,
       "nome": "Epílogo",
       "personagens": [
-        "comendador",
-        "Frei Luís de Santa Úrsula",
-        "sacerdote",
-        "Suzana"
+        "Frei Luís de Santa Úrsula"
       ]
     }
   ]
