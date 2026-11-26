@@ -1,0 +1,213 @@
+{
+  "titulo": "Úrsula",
+  "autora": "Maria Firmina dos Reis",
+  "capitulos": [
+    {
+      "index": 1,
+      "nome": "Prólogo",
+      "personagens": []
+    },
+    {
+      "index": 2,
+      "nome": "Capítulo 1 – Duas almas generosas",
+      "personagens": [
+        "Tancredo",
+        "Túlio"
+      ]
+    },
+    {
+      "index": 3,
+      "nome": "Capítulo 2 – O delírio",
+      "personagens": [
+        "Tancredo",
+        "Túlio",
+        "Úrsula",
+        "Luiza B.",
+        "Adelaide"
+      ]
+    },
+    {
+      "index": 4,
+      "nome": "Capítulo 3 – Declaração de amor",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Túlio",
+        "Luiza B."
+      ]
+    },
+    {
+      "index": 5,
+      "nome": "Capítulo 4 – A primeira impressão",
+      "personagens": [
+        "Tancredo",
+        "Úrsula"
+      ]
+    },
+    {
+      "index": 6,
+      "nome": "Capítulo 5 – A entrevista",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Luiza B.",
+        "pais do Tancredo"
+      ]
+    },
+    {
+      "index": 7,
+      "nome": "Capítulo 6 – A despedida",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Túlio",
+        "Luiza B.",
+        "Suzana"
+      ]
+    },
+    {
+      "index": 8,
+      "nome": "Capítulo 7 – Adelaide",
+      "personagens": [
+        "Tancredo",
+        "Adelaide",
+        "pais do Tancredo"
+      ]
+    },
+    {
+      "index": 9,
+      "nome": "Capítulo 8 – Luíza B.",
+      "personagens": [
+        "Luiza B.",
+        "Úrsula",
+        "Tancredo",
+        "comendador"
+      ]
+    },
+    {
+      "index": 10,
+      "nome": "Capítulo 9 – A preta Susana",
+      "personagens": [
+        "Suzana",
+        "Túlio",
+        "Úrsula"
+      ]
+    },
+    {
+      "index": 11,
+      "nome": "Capítulo 10 – A mata",
+      "personagens": [
+        "Úrsula",
+        "comendador",
+        "Tancredo"
+      ]
+    },
+    {
+      "index": 12,
+      "nome": "Capítulo 11 – O derradeiro adeus",
+      "personagens": [
+        "Úrsula",
+        "Luiza B.",
+        "Suzana",
+        "comendador"
+      ]
+    },
+    {
+      "index": 13,
+      "nome": "Capítulo 12 – Foge!",
+      "personagens": [
+        "Luiza B.",
+        "Úrsula",
+        "comendador"
+      ]
+    },
+    {
+      "index": 14,
+      "nome": "Capítulo 13 – O cemitério de Santa Cruz",
+      "personagens": [
+        "Úrsula",
+        "comendador",
+        "Suzana"
+      ]
+    },
+    {
+      "index": 15,
+      "nome": "Capítulo 14 – O regresso",
+      "personagens": [
+        "Tancredo",
+        "Túlio",
+        "Suzana",
+        "Úrsula"
+      ]
+    },
+    {
+      "index": 16,
+      "nome": "Capítulo 15 – O convento de ***",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "Túlio"
+      ]
+    },
+    {
+      "index": 17,
+      "nome": "Capítulo 16 – O comendador Fernando P.",
+      "personagens": [
+        "comendador",
+        "feitor branco",
+        "Suzana",
+        "sacerdote"
+      ]
+    },
+    {
+      "index": 18,
+      "nome": "Capítulo 17 – Túlio",
+      "personagens": [
+        "Túlio",
+        "comendador",
+        "capangas"
+      ]
+    },
+    {
+      "index": 19,
+      "nome": "Capítulo 18 – A dedicação",
+      "personagens": [
+        "Tancredo",
+        "Túlio",
+        "Úrsula",
+        "comendador",
+        "capangas"
+      ]
+    },
+    {
+      "index": 20,
+      "nome": "Capítulo 19 – O despertar",
+      "personagens": [
+        "Tancredo",
+        "Úrsula",
+        "comendador",
+        "capangas",
+        "Túlio"
+      ]
+    },
+    {
+      "index": 21,
+      "nome": "Capítulo 20 – A louca",
+      "personagens": [
+        "Úrsula",
+        "comendador",
+        "sacerdote"
+      ]
+    },
+    {
+      "index": 22,
+      "nome": "Epílogo",
+      "personagens": [
+        "comendador",
+        "Frei Luís de Santa Úrsula",
+        "sacerdote",
+        "Suzana"
+      ]
+    }
+  ]
+}
