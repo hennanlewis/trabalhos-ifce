@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light dark" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PME Camocim 2026–2036 · Diagnóstico dos Objetivos 4, 13 e 18</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --ink:#0A0C10;
+    --muted:#69707C;
+    --line:#E7EAEF;
+    --card:#FFFFFF;
+    --teal:#00A6C8;
+    --blue:#0B6BFF;
+    --green:#22C55E;
+    --red:#DF3B2C;
+    --navy:#05070D;
+    --navy-card:#10141B;
+    --navy-line:#232936;
+    --radius:18px;
+    --s:1;
+    --pad-top:52px;
+
+    /* moldura e controles: seguem o tema do navegador */
+    --amb-1:#F3F5F8;
+    --amb-2:#E4E8EF;
+    --chrome-bg:rgba(255,255,255,.86);
+    --chrome-border:rgba(10,12,16,.1);
+    --chrome-text:#3A4350;
+    --chrome-btn:rgba(10,12,16,.05);
+    --chrome-btn-border:rgba(10,12,16,.12);
+    --dot:rgba(10,12,16,.28);
+    --dot-hover:rgba(10,12,16,.5);
+    --stage-shadow:0 30px 90px -30px rgba(10,12,16,.35),0 0 0 1px rgba(10,12,16,.08);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --amb-1:#171B23;
+      --amb-2:#0B0D11;
+      --chrome-bg:rgba(18,21,28,.82);
+      --chrome-border:rgba(255,255,255,.1);
+      --chrome-text:#A9B1BF;
+      --chrome-btn:rgba(255,255,255,.06);
+      --chrome-btn-border:rgba(255,255,255,.14);
+      --dot:rgba(255,255,255,.3);
+      --dot-hover:rgba(255,255,255,.55);
+      --stage-shadow:0 40px 120px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);
+    }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html,body{
+    height:100%;
+    overflow:hidden;
+    background:var(--amb-2);
+    font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ================= PALCO 16:9 ================= */
+  .stage-wrap{
+    position:fixed;inset:0;overflow:hidden;
+    background:radial-gradient(1200px 600px at 50% 45%,var(--amb-1) 0%,var(--amb-2) 70%);
+  }
+  .stage{
+    position:absolute;left:50%;top:50%;
+    width:1280px;height:720px;
+    transform:translate(-50%,-50%) scale(var(--s));
+    transform-origin:center center;
+    background:#fff;
+    box-shadow:var(--stage-shadow);
+    border-radius:8px;
+    overflow:hidden;
+  }
+
+  /* ================= SLIDES ================= */
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:var(--pad-top) 64px 36px;
+    background:#fff;color:var(--ink);
+    opacity:0;visibility:hidden;
+    transform:translateY(10px);
+    transition:opacity .3s ease,transform .3s ease,visibility .3s;
+    z-index:1;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+  .slide.dark{background:var(--navy);color:#F5F7FA}
+  .wrap{width:1152px;display:flex;flex-direction:column;flex:1}
+
+  /* progresso dentro do palco */
+  .progress{position:absolute;top:0;left:0;right:0;height:3px;z-index:10;background:rgba(0,0,0,.04)}
+  .slide.dark .progress{background:rgba(255,255,255,.06)}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0B6BFF,#00B8D9,#22C55E);transition:width .35s ease}
+
+  /* ================= TIPOGRAFIA (mínimo 20px) ================= */
+  .eyebrow{
+    font-size:20px;font-weight:700;letter-spacing:.1em;line-height:1.1;
+    text-transform:uppercase;color:var(--teal);margin-bottom:14px;
+  }
+  .dark .eyebrow{color:#3DD6F5}
+  h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+  h1{font-size:68px;margin-bottom:30px}
+  h2{font-size:48px;margin-bottom:30px}
+  .sub{
+    font-size:21px;line-height:1.45;color:var(--muted);
+    max-width:850px;text-wrap:pretty;
+  }
+  .dark .sub{color:#98A2B3}
+  .grad{
+    background:linear-gradient(92deg,#0B6BFF 0%,#00B8D9 46%,#22C55E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .dark .grad{
+    background:linear-gradient(92deg,#5B9DFF 0%,#3DD6F5 46%,#5EEA8D 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .blue{color:var(--blue)} .green{color:var(--green)} .red{color:var(--red)}
+  .dark .blue{color:#5B9DFF}
+
+  /* ================= CARTÕES ================= */
+  .grid{display:grid;gap:30px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;
+    box-shadow:0 1px 0 rgba(10,12,16,.02),0 12px 30px -26px rgba(10,12,16,.4);
+  }
+  .dark .card{background:var(--navy-card);border-color:var(--navy-line);box-shadow:none}
+  .card.accent{border-color:rgba(34,197,94,.55);box-shadow:0 0 0 1px rgba(34,197,94,.12)}
+  .kicker{
+    font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.15;
+    text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+  }
+  .dark .kicker{color:#8B95A6}
+  .big{
+    font-size:54px;font-weight:800;letter-spacing:-.045em;
+    line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .big small{font-size:max(20px,.38em);font-weight:700;letter-spacing:-.01em;margin-left:2px}
+  .note{
+    font-size:21px;line-height:1.4;color:var(--muted);margin-top:8px;
+    text-wrap:pretty;
+  }
+  .dark .note{color:#98A2B3}
+  .note strong{color:var(--ink)}
+  .dark .note strong{color:#fff}
+
+  /* ================= BARRAS ================= */
+  .bars{display:grid;gap:12px}
+  .bar-row{display:grid;grid-template-columns:200px 1fr 66px;align-items:center;gap:12px}
+  .bar-label{font-size:20px;line-height:1.15;font-weight:600}
+  .track{height:12px;border-radius:999px;background:#EEF1F5;overflow:hidden;position:relative}
+  .dark .track{background:#1D2330}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0B6BFF,#00B8D9 55%,#22C55E)}
+  .fill.warm{background:linear-gradient(90deg,#F26B4E,#DF3B2C)}
+  .bar-val{font-size:20px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .mark{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);opacity:.55}
+  .dark .mark{background:#fff;opacity:.6}
+
+  /* ================= CHIPS / TAGS ================= */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:20px;font-weight:600;padding:9px 17px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:#414A57;white-space:nowrap;
+  }
+  .dark .chip{background:#151A22;border-color:var(--navy-line);color:#C3CAD6}
+  .chip strong{color:var(--ink);font-weight:800}
+  .dark .chip strong{color:#fff}
+  .tag{
+    display:inline-block;font-size:20px;font-weight:800;letter-spacing:.02em;
+    padding:3px 9px;border-radius:6px;background:#EEF3FF;color:var(--blue);
+    margin-left:4px;vertical-align:1px;text-transform:uppercase;
+  }
+  .tag.ok{background:#EAF8EF;color:#14833B}
+  .tag.bad{background:#FDEEEC;color:#B92B1D}
+  .dark .tag{background:#1A2436;color:#7FB0FF}
+  .dark .tag.ok{background:#12251A;color:#5EEA8D}
+  .dark .tag.bad{background:#2A1512;color:#FF8B7A}
+
+  /* ================= CALLOUT ================= */
+  .callout{
+    display:flex;gap:14px;align-items:flex-start;
+    border-radius:14px;padding:18px 22px;
+    background:#FDF1EF;border:1px solid #F7D5D0;
+  }
+  .dark .callout{background:#1B1210;border-color:#3A201B}
+  .callout .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--red);margin-top:9px}
+  .callout p{font-size:20px;line-height:1.4}
+  .callout strong{font-weight:800}
+
+  /* ================= DONUT ================= */
+  .donut{
+    width:150px;aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(var(--green) calc(var(--p) * 1%),#EDF0F4 0);
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .dark .donut{background:conic-gradient(#5EEA8D calc(var(--p) * 1%),#222936 0)}
+  .donut-hole{
+    width:74%;aspect-ratio:1;border-radius:50%;background:#fff;
+    display:grid;place-content:center;text-align:center;
+  }
+  .dark .donut-hole{background:var(--navy-card)}
+  .donut-hole strong{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .donut-hole span{font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+  /* ================= UTILIDADES ================= */
+  .row{display:flex;align-items:center;gap:24px}
+  .mt-s{margin-top:14px}.mt-m{margin-top:22px}.mt-l{margin-top:32px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .dark .divider{background:var(--navy-line)}
+  .foot{font-size:20px;line-height:1.35;color:#9AA1AC;margin-top:auto}
+  .dark .foot{color:#6E7787}
+  .lead-lg{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.015em}
+  .stack{display:grid;gap:12px}
+  .mini{font-size:20px;line-height:1.4;color:var(--muted)}
+  .dark .mini{color:#98A2B3}
+  .mini strong{color:var(--ink)}
+  .dark .mini strong{color:#fff}
+  .tight{line-height:1.3}
+  .ref{font-size:20px;line-height:1.4;color:var(--muted)}
+  .ref strong{color:var(--ink);font-weight:700}
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+
+  /* ================= CONTROLES (fora do palco) ================= */
+  .dots{
+    position:fixed;left:18px;top:50%;transform:translateY(-50%);
+    z-index:100;display:grid;gap:10px;
+  }
+  .dots button{
+    width:10px;height:10px;padding:0;border:0;border-radius:50%;
+    background:#6B7480;cursor:pointer;
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+    transition:background .2s ease,height .2s ease,border-radius .2s ease;
+  }
+  .dots button:hover{background:#3F4855}
+  .dots button.on{
+    height:24px;border-radius:999px;
+    background:linear-gradient(180deg,#0B6BFF,#00B8D9);
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+  }
+
+  .nav{
+    position:fixed;right:20px;bottom:18px;z-index:100;
+    display:flex;align-items:center;gap:8px;
+    padding:7px;border-radius:999px;
+    background:var(--chrome-bg);border:1px solid var(--chrome-border);
+    backdrop-filter:blur(10px);
+  }
+  .counter{font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--chrome-text);
+    font-variant-numeric:tabular-nums;padding:0 12px}
+  .nav-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--chrome-btn-border);
+    background:var(--chrome-btn);display:grid;place-items:center;cursor:pointer;
+    color:var(--chrome-text);font-size:20px;line-height:1;transition:background .15s ease,transform .15s ease;
+  }
+  .nav-btn:hover{background:var(--chrome-btn-border);transform:translateY(-1px)}
+
+  /* ================= IMPRESSÃO / PDF ================= */
+  @page{size:13.333in 7.5in;margin:0}
+  @media print{
+    html,body{overflow:visible;height:auto;background:#fff}
+    .stage-wrap{position:static;overflow:visible;background:#fff}
+    .stage{
+      position:static;transform:none;width:auto;height:auto;
+      box-shadow:none;border-radius:0;overflow:visible;
+    }
+    .nav,.dots{display:none}
+    .progress{display:none}
+    .slide{
+      position:relative;inset:auto;
+      width:13.333in;height:7.5in;
+      opacity:1;visibility:visible;transform:none;
+      page-break-after:always;
+    }
+    .slide:last-child{page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="progress"><i id="progress"></i></div>
+
+    <!-- 01 · CAPA -->
+    <section class="slide">
+      <div class="wrap" style="text-align:center">
+        <p class="eyebrow">Assessoria técnica · PNE 2026–2036</p>
+        <h1>Diagnóstico dos<br>Objetivos <span class="grad">4, 13 e 18</span></h1>
+        <p class="sub" style="margin:0 auto;max-width:800px">
+          Plano Municipal de Educação de Camocim à luz do Plano Nacional de Educação:
+          acesso e trajetória, qualidade da educação profissional e gestão democrática.
+        </p>
+
+        <div class="grid g3" style="margin-top:28px;text-align:left">
+          <div class="card">
+            <div class="kicker">Objetivo 4</div>
+            <div class="lead-lg">Acesso, trajetória<br>e conclusão</div>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 13</div>
+            <div class="lead-lg">Qualidade da<br>educação profissional</div>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 18</div>
+            <div class="lead-lg">Participação e<br>gestão democrática</div>
+          </div>
+        </div>
+
+        <div class="chips" style="justify-content:center;margin-top:22px">
+          <span class="chip"><strong>Camocim</strong> · Ceará</span>
+          <span class="chip">PME 2026–2036</span>
+          <span class="chip">IBGE · QEdu · Inep</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · AGENDA -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">O que este diagnóstico responde</p>
+        <h2>Três perguntas,<br><span class="grad">um retrato local</span>.</h2>
+
+        <div class="grid g3 mt-m">
+          <div class="card">
+            <div class="kicker">01 · Objetivo 4</div>
+            <div class="lead-lg">Quem está fora<br>e quem conclui<br>na idade certa?</div>
+            <div class="divider"></div>
+            <p class="mini">Escolarização, distorção idade-série, Ideb e infraestrutura.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">02 · Objetivo 13</div>
+            <div class="lead-lg">A oferta técnica<br>tem a qualidade<br>que promete?</div>
+            <div class="divider"></div>
+            <p class="mini">Matrículas, docentes, aprendizagem e lacunas da EPT.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">03 · Objetivo 18</div>
+            <div class="lead-lg">A comunidade<br>participa das<br>decisões?</div>
+            <div class="divider"></div>
+            <p class="mini">Conselhos, PPP, seleção de diretores e fóruns.</p>
+          </div>
+        </div>
+
+        <p class="foot">Fontes: IBGE (2022), QEdu (2021 e 2025), Inep/Saeb e PNE 2026–2036.</p>
+      </div>
+    </section>
+
+    <!-- 03 · OBJ 4 · ESCOLARIZAÇÃO E IDEB -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Objetivo 4 · Acesso e trajetória</p>
+        <h2>Quase universal, mas<br>o ensino médio <span class="grad">ainda pesa</span>.</h2>
+
+        <div class="grid g2 mt-s" style="align-items:stretch">
+          <div class="card">
+            <div class="kicker">Escolarização · 6 a 14 anos</div>
+            <div class="big blue">98,31<small>%</small></div>
+            <p class="note">IBGE · 2022. Faltam <strong>1,69%</strong> para universalizar (meta 4.a).</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Ideb · 2025</div>
+            <div class="bars mt-s">
+              <div class="bar-row">
+                <span class="bar-label">Anos iniciais</span>
+                <div class="track"><div class="fill" style="width:99%"></div></div>
+                <span class="bar-val">7,9</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Anos finais</span>
+                <div class="track"><div class="fill" style="width:73%"></div></div>
+                <span class="bar-val">5,8</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Ensino médio</span>
+                <div class="track"><div class="fill warm" style="width:61%"></div><i class="mark" style="left:65%"></i></div>
+                <span class="bar-val red">4,9</span>
+              </div>
+            </div>
+            <p class="note">Meta do EM: <strong>5,2</strong>. Único segmento abaixo do alvo.</p>
+          </div>
+        </div>
+
+        <p class="foot">Fonte: IBGE (2022) e Inep/Ideb (2025).</p>
+      </div>
+    </section>
+
+    <!-- 04 · OBJ 4 · DISTORÇÃO -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Objetivo 4 · Distorção idade-série</p>
+        <h2>As transições estão<br><span class="grad">dentro da meta</span>.</h2>
+        <p class="sub">Percentual de estudantes com distorção de 2 anos ou mais · QEdu 2025.</p>
+
+        <div class="grid g3 mt-m">
+          <div class="card">
+            <div class="kicker">Anos iniciais</div>
+            <div class="big">1,3<small>%</small></div>
+            <p class="note">98,7% dentro da meta <span class="tag ok">ok</span></p>
+          </div>
+          <div class="card">
+            <div class="kicker">Anos finais</div>
+            <div class="big">2,8<small>%</small></div>
+            <p class="note">97% · meta é 95% <span class="tag ok">ok</span></p>
+          </div>
+          <div class="card">
+            <div class="kicker">Ensino médio</div>
+            <div class="big">4,5<small>%</small></div>
+            <p class="note">95,4% · meta é 90% <span class="tag ok">ok</span></p>
+          </div>
+        </div>
+
+        <div class="callout mt-m">
+          <span class="dot"></span>
+          <p><strong>Alerta:</strong> nos anos finais a distorção piorou de 2,6% para 3% — risco de evasão na transição.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · OBJ 4 · INFRA -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Objetivo 4 · O gargalo</p>
+        <h2>A infraestrutura<br><span class="grad">não acompanha</span> o acesso.</h2>
+        <p class="sub">Percentual de escolas de Camocim com cada condição.</p>
+
+        <div class="grid g2 mt-m" style="align-items:start">
+          <div class="card">
+            <div class="bars">
+              <div class="bar-row">
+                <span class="bar-label">Acessibilidade</span>
+                <div class="track"><div class="fill" style="width:48%"></div></div>
+                <span class="bar-val">48%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Lab. de informática</span>
+                <div class="track"><div class="fill warm" style="width:19%"></div></div>
+                <span class="bar-val red">19%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Quadra de esportes</span>
+                <div class="track"><div class="fill warm" style="width:27%"></div></div>
+                <span class="bar-val red">27%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Rede de esgoto</span>
+                <div class="track"><div class="fill" style="width:52%"></div></div>
+                <span class="bar-val">52%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Água tratada</span>
+                <div class="track"><div class="fill" style="width:90%"></div></div>
+                <span class="bar-val">90%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:30px">
+            <div class="card">
+              <div class="kicker">Jovens de 15 a 17 anos</div>
+              <div class="big red">395</div>
+              <p class="note">alunos evadiram em 2020. O acesso melhora, mas a permanência ainda é o desafio.</p>
+            </div>
+            <div class="card accent">
+              <div class="kicker">Leitura do dado</div>
+              <p class="mini">Laboratório de informática em <strong>19%</strong> das escolas é o gargalo mais grave para a meta 4.1.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="foot">Fonte: QEdu · Censo Escolar. Referência: estratégias 4.1 e 4.2 do PNE.</p>
+      </div>
+    </section>
+
+    <!-- 06 · OBJ 13 · OFERTA -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Objetivo 13 · Educação profissional e tecnológica</p>
+        <h2>A oferta existe.<br>A lacuna é de <span class="grad">qualidade</span>.</h2>
+
+        <div class="grid g3 mt-m">
+          <div class="card">
+            <div class="kicker">EPT · 2021</div>
+            <div class="big">931</div>
+            <p class="note">matrículas e <strong>75 docentes</strong> na educação profissional.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Escolas técnicas com Ideb ≥ 5,2</div>
+            <div class="big blue">1<small style="font-size:.5em"> de 4</small></div>
+            <p class="note">Apenas uma unidade atinge o patamar de qualidade.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">EM com oferta técnica</div>
+            <div class="big green">4<small style="font-size:.5em"> de 6</small></div>
+            <p class="note">Faltam <strong>2 escolas</strong> para chegar a 100% (meta 13.a).</p>
+          </div>
+        </div>
+
+        <div class="callout mt-m">
+          <span class="dot"></span>
+          <p><strong>Onde está o problema:</strong> 3 de 4 escolas técnicas ficam abaixo do Ideb 5,2 e não existe sistema nacional de avaliação da EPT.</p>
+        </div>
+
+        <p class="foot">Fonte: QEdu · Censo Escolar (2021). Referências: metas 13.a–13.c.</p>
+      </div>
+    </section>
+
+    <!-- 07 · OBJ 13 · APRENDIZAGEM -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Objetivo 13 · Aprendizagem e infraestrutura</p>
+        <h2>Português avança.<br>Matemática <span class="grad">fica para trás</span>.</h2>
+
+        <div class="grid g2 mt-m" style="align-items:stretch">
+          <div class="card">
+            <div class="kicker">Aprendizagem · EM técnico · 2019</div>
+            <div class="bars mt-s">
+              <div class="bar-row">
+                <span class="bar-label">Português</span>
+                <div class="track"><div class="fill" style="width:78.6%"></div></div>
+                <span class="bar-val">78,6%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Matemática</span>
+                <div class="track"><div class="fill warm" style="width:34.1%"></div></div>
+                <span class="bar-val red">34,1%</span>
+              </div>
+            </div>
+            <p class="note">A diferença entre as áreas é a maior lacuna de aprendizagem do objetivo.</p>
+          </div>
+
+          <div class="card">
+            <div class="kicker">Infraestrutura da EPT · 2020</div>
+            <div class="grid g2 mt-s">
+              <div>
+                <div class="big" style="font-size:46px">50<small>%</small></div>
+                <p class="note">com quadra de esportes</p>
+              </div>
+              <div>
+                <div class="big" style="font-size:46px">75<small>%</small></div>
+                <p class="note">com laboratórios e banda larga</p>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <p class="mini">Cursos de maior complexidade (13.11) dependem desses insumos.</p>
+          </div>
+        </div>
+
+        <p class="foot">Fonte: QEdu · Saeb (2019) e Censo Escolar (2020).</p>
+      </div>
+    </section>
+
+    <!-- 08 · OBJ 18 -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Objetivo 18 · Participação e gestão democrática</p>
+        <h2>Os conselhos existem.<br>A <span class="grad">participação</span> precisa de força.</h2>
+
+        <div class="grid g3 mt-m">
+          <div class="card row" style="gap:16px;padding:24px">
+            <div class="donut" style="--p:87">
+              <div class="donut-hole"><strong>87%</strong><span>ativos</span></div>
+            </div>
+            <div>
+              <div class="kicker">Conselho · 2021</div>
+              <p class="lead-lg" style="font-size:20px">31 escolas com conselho ativo</p>
+              <p class="note" style="font-size:20px">13% (4 escolas) sem conselho.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kicker">Projeto Político-Pedagógico</div>
+            <div class="big">94<small>%</small></div>
+            <p class="note">das escolas possuem PPP.</p>
+          </div>
+
+          <div class="card">
+            <div class="kicker">Conselhos deliberativos</div>
+            <div class="big green">100<small>%</small></div>
+            <p class="note">dos conselhos existentes deliberam.</p>
+          </div>
+        </div>
+
+        <div class="callout mt-m">
+          <span class="dot"></span>
+          <p><strong>Lacuna de dados:</strong> não há informação sobre seleção de diretores (18.a) nem sobre fóruns permanentes (18.c).</p>
+        </div>
+
+        <p class="foot">Fonte: QEdu (Questionário Saeb/Diretores – Inep, 2021).</p>
+      </div>
+    </section>
+
+    <!-- 09 · DARK · LACUNAS -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">A outra metade da conta</p>
+        <h2>O que os dados<br><span class="grad">não mostram</span> também é diagnóstico.</h2>
+        <p class="sub">Três ausências que limitam o planejamento municipal.</p>
+
+        <div class="grid g3 mt-m">
+          <div class="card">
+            <div class="kicker">Objetivo 13 · meta 13.a</div>
+            <div class="lead-lg" style="font-size:20px">Sem sistema nacional de avaliação da EPT</div>
+            <div class="divider"></div>
+            <p class="mini">Sem ele, não é possível medir a distância entre a oferta e os padrões de qualidade.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 13 · meta 13.c</div>
+            <div class="lead-lg" style="font-size:20px">Sem indicador de empregabilidade</div>
+            <div class="divider"></div>
+            <p class="mini">Não há dado municipal sobre egressos, empreendedorismo ou renda.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 18 · metas 18.a e 18.c</div>
+            <div class="lead-lg" style="font-size:20px">Sem dados de diretores e fóruns</div>
+            <div class="divider"></div>
+            <p class="mini">Faltam informações sobre seleção por mérito e fóruns permanentes.</p>
+          </div>
+        </div>
+
+        <p class="foot">Ausência de dados não é ausência de problema: é ausência de base para decidir.</p>
+      </div>
+    </section>
+
+    <!-- 10 · DARK · EFEITO -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">O efeito no planejamento</p>
+        <h2>Duas metas dependem de<br><span class="grad">dados que não existem</span>.</h2>
+        <p class="sub">Antes de definir prazos, o município precisa criar a base de medição.</p>
+
+        <div class="grid g2 mt-m" style="align-items:stretch">
+          <div class="card">
+            <div class="kicker">Diagnóstico</div>
+            <div class="big red">2 de 3</div>
+            <p class="note">objetivos têm metas que dependem de dados inexistentes: avaliação da EPT e seleção de diretores.</p>
+          </div>
+
+          <div class="card">
+            <div class="kicker">Prioridade imediata</div>
+            <p class="lead-lg">Criar indicadores antes de definir metas verificáveis.</p>
+            <div class="divider"></div>
+            <p class="mini">As estratégias 13.3 e 18.1 só funcionam com essa base.</p>
+          </div>
+        </div>
+
+        <div class="callout mt-m">
+          <span class="dot"></span>
+          <p><strong>Sem indicador não há meta:</strong> o PME registra a intenção, mas não consegue monitorar se foi cumprida.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · DARK · CONEXÃO -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">E para quem vai ensinar Português, Inglês e Literatura?</p>
+        <h2>Três frentes de<br><span class="grad">atuação docente</span>.</h2>
+
+        <div class="grid g3 mt-m">
+          <div class="card">
+            <div class="kicker">Permanência</div>
+            <div class="big">395</div>
+            <p class="note">jovens de 15 a 17 anos evadiram em 2020. Atuação nos anos finais e no EM.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Educação profissional</div>
+            <div class="big green">4<small style="font-size:.4em"> de 6</small></div>
+            <p class="note">escolas de EM têm curso técnico integrado — espaço para gêneros técnicos.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Conselhos escolares</div>
+            <div class="big blue">87<small>%</small></div>
+            <p class="note">das escolas têm conselho ativo: espaço para defender leitura e literatura.</p>
+          </div>
+        </div>
+
+        <div class="card accent mt-m">
+          <p class="lead-lg" style="font-size:20px">
+            O professor de linguagem entra onde a política pública ainda não chegou:
+            <span class="grad">na permanência, na formação técnica e na participação</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · PRIORIDADES -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Prioridades para o PME</p>
+        <h2>Por onde a política<br>pode <span class="grad">começar</span>.</h2>
+
+        <div class="grid g3 mt-m">
+          <div class="card">
+            <div class="kicker">Objetivo 4</div>
+            <div class="stack mt-s">
+              <p class="mini tight"><strong>4.1</strong> Qualidade e infraestrutura</p>
+              <p class="mini tight"><strong>4.2</strong> Construção de escolas</p>
+              <p class="mini tight"><strong>4.3</strong> Tempo integral</p>
+              <p class="mini tight"><strong>4.6</strong> Acompanhamento individual</p>
+              <p class="mini tight"><strong>4.9</strong> Articulação com EPT</p>
+              <p class="mini tight"><strong>4.10</strong> Busca ativa</p>
+              <p class="mini tight"><strong>4.12</strong> Prevenção à evasão</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 13</div>
+            <div class="stack mt-s">
+              <p class="mini tight"><strong>13.1</strong> Referenciais de qualidade</p>
+              <p class="mini tight"><strong>13.3</strong> Sistema de avaliação</p>
+              <p class="mini tight"><strong>13.9</strong> Formação de profissionais</p>
+              <p class="mini tight"><strong>13.10</strong> Prática profissional</p>
+              <p class="mini tight"><strong>13.11</strong> Cursos complexos</p>
+              <p class="mini tight"><strong>13.12</strong> Egressos</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 18</div>
+            <div class="stack mt-s">
+              <p class="mini tight"><strong>18.1</strong> Diretrizes de gestão</p>
+              <p class="mini tight"><strong>18.3</strong> Formação de gestores</p>
+              <p class="mini tight"><strong>18.4</strong> Gestão democrática</p>
+              <p class="mini tight"><strong>18.5</strong> Condições p/ conselhos</p>
+              <p class="mini tight"><strong>18.6</strong> Financiamento de fóruns</p>
+              <p class="mini tight"><strong>18.9</strong> Autoavaliação</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="foot">Estratégias selecionadas a partir da Nota Técnica. A ordem não indica hierarquia.</p>
+      </div>
+    </section>
+
+    <!-- 13 · SÍNTESE -->
+    <section class="slide">
+      <div class="wrap" style="text-align:center">
+        <p class="eyebrow">Síntese</p>
+        <h2>Acesso quase universal,<br><span class="grad">qualidade e participação em aberto</span>.</h2>
+
+        <div class="grid g3 mt-m" style="text-align:left">
+          <div class="card">
+            <div class="kicker">Objetivo 4</div>
+            <div class="big blue">98,31<small>%</small></div>
+            <p class="note">escolarização, mas Ideb do EM em 4,9 e infraestrutura crítica.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 13</div>
+            <div class="big red">34,1<small>%</small></div>
+            <p class="note">aprendizagem adequada em Matemática no EM técnico.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Objetivo 18</div>
+            <div class="big green">87<small>%</small></div>
+            <p class="note">conselhos ativos; faltam dados sobre diretores e fóruns.</p>
+          </div>
+        </div>
+
+        <p class="sub" style="margin:22px auto 0;max-width:760px">
+          O PME 2026–2036 tem base para agir no acesso. O salto seguinte é medir
+          qualidade, permanência e participação com indicadores próprios.
+        </p>
+
+        <p class="foot">
+          Fontes: IBGE (2022) · QEdu (2021, 2025) · Inep/Saeb · Lei nº 15.388/2026.
+        </p>
+      </div>
+    </section>
+
+    <!-- 14 · REFERÊNCIAS -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Referências</p>
+        <h2>Fontes <span class="grad">consultadas</span>.</h2>
+
+        <div class="refs mt-m">
+          <p class="ref"><strong>BRASIL.</strong> Constituição da República Federativa do Brasil de 1988. Brasília, DF: Presidência da República, 2026.</p>
+          <p class="ref"><strong>BRASIL.</strong> Lei nº 9.394, de 20 de dezembro de 1996. Estabelece as diretrizes e bases da educação nacional (LDB).</p>
+          <p class="ref"><strong>BRASIL.</strong> Lei nº 15.388, de 14 de abril de 2026. Aprova o Plano Nacional de Educação (PNE 2026–2036).</p>
+          <p class="ref"><strong>IBGE.</strong> Cidades@: Camocim – panorama. Rio de Janeiro: IBGE, 2026.</p>
+          <p class="ref"><strong>PREFEITURA MUNICIPAL DE CAMOCIM.</strong> Plano Municipal de Educação (PME). Camocim, 2026.</p>
+          <p class="ref"><strong>QEDU.</strong> Indicadores educacionais de Camocim: aprendizado, Ideb, distorção idade-série, Saeb e educação profissional. 2021–2025.</p>
+          <p class="ref"><strong>INEP.</strong> Censo Escolar e Saeb. Dados tratados e disponibilizados pelo QEdu.</p>
+        </div>
+
+        <p class="foot">Consultas realizadas em outubro e novembro de 2026.</p>
+      </div>
+    </section>
+
+    <!-- 15 · OBRIGADO -->
+    <section class="slide" style="justify-content:center;padding-top:40px;padding-bottom:40px">
+      <div class="wrap" style="text-align:center;justify-content:center">
+        <h1 style="margin:0">Obrigado<span class="grad">.</span></h1>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="nav">
+  <span class="counter" id="counter">01 / 15</span>
+  <button class="nav-btn" id="prev" aria-label="Slide anterior">↑</button>
+  <button class="nav-btn" id="next" aria-label="Próximo slide">↓</button>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const dotsBox = document.getElementById('dots');
+  let current = 0;
+
+  /* bolinhas de navegação */
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
+    b.addEventListener('click', () => go(i));
+    dotsBox.appendChild(b);
+  });
+  const dots = [...dotsBox.children];
+
+  /* 16:9 fixo: escala o palco 1280x720 para caber na tela */
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.setProperty('--s', scale);
+  }
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', fitStage);
+  fitStage();
+
+  function paint() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('on', i === current));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    progress.style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    paint();
+  }
+
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
+    else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  paint();
+</script>
+</body>
+</html>
