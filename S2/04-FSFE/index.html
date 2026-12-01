@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light dark" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Émile Durkheim · FSE — Biografia, contexto, obras e críticos</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --ink:#1C1917;
+    --muted:#6B6259;
+    --line:#E4DCCF;
+    --card:#FFFFFF;
+    --paper:#FBF8F2;
+    --burgundy:#7A2E2A;
+    --gold:#A97C2F;
+    --sage:#4F6B57;
+    --navy:#171310;
+    --navy-card:#231C17;
+    --navy-line:#3A2F26;
+    --radius:14px;
+    --s:1;
+    --pad-top:48px;
+
+    --amb-1:#F2ECE1;
+    --amb-2:#E3DACB;
+    --chrome-bg:rgba(255,255,255,.86);
+    --chrome-border:rgba(28,25,23,.1);
+    --chrome-text:#4A423A;
+    --chrome-btn:rgba(28,25,23,.05);
+    --chrome-btn-border:rgba(28,25,23,.12);
+    --dot:rgba(28,25,23,.26);
+    --dot-hover:rgba(28,25,23,.5);
+    --stage-shadow:0 30px 90px -30px rgba(28,25,23,.4),0 0 0 1px rgba(28,25,23,.08);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --amb-1:#1C1814;
+      --amb-2:#0E0C0A;
+      --chrome-bg:rgba(26,22,18,.84);
+      --chrome-border:rgba(255,255,255,.1);
+      --chrome-text:#C7BDB0;
+      --chrome-btn:rgba(255,255,255,.06);
+      --chrome-btn-border:rgba(255,255,255,.14);
+      --dot:rgba(214,190,150,.35);
+      --dot-hover:rgba(214,190,150,.65);
+      --stage-shadow:0 40px 120px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);
+    }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html,body{
+    height:100%;
+    overflow:hidden;
+    background:var(--amb-2);
+    font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ================= PALCO 16:9 ================= */
+  .stage-wrap{
+    position:fixed;inset:0;overflow:hidden;
+    background:radial-gradient(1200px 600px at 50% 42%,var(--amb-1) 0%,var(--amb-2) 72%);
+  }
+  .stage{
+    position:absolute;left:50%;top:50%;
+    width:1280px;height:720px;
+    transform:translate(-50%,-50%) scale(var(--s));
+    transform-origin:center center;
+    background:var(--paper);
+    box-shadow:var(--stage-shadow);
+    border-radius:6px;
+    overflow:hidden;
+  }
+
+  /* ================= SLIDES ================= */
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:var(--pad-top) 64px 32px;
+    background:var(--paper);color:var(--ink);
+    opacity:0;visibility:hidden;
+    transform:translateY(10px);
+    transition:opacity .3s ease,transform .3s ease,visibility .3s;
+    z-index:1;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+  .slide.dark{background:var(--navy);color:#F7F1E8}
+  .wrap{width:1152px;display:flex;flex-direction:column;flex:1}
+
+  /* progresso dentro do palco */
+  .progress{position:absolute;top:0;left:0;right:0;height:3px;z-index:10;background:rgba(28,25,23,.05)}
+  .slide.dark .progress{background:rgba(255,255,255,.06)}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7A2E2A,#B0842E 55%,#D6B36A);transition:width .35s ease}
+
+  /* ================= TIPOGRAFIA ================= */
+  h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif}
+  .eyebrow{
+    font-size:20px;font-weight:700;letter-spacing:.12em;line-height:1.1;
+    text-transform:uppercase;color:var(--burgundy);margin-bottom:14px;
+  }
+  .dark .eyebrow{color:#D6B36A}
+  h1,h2{font-weight:700;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+  h1{font-size:72px;margin-bottom:24px}
+  h2{font-size:50px;margin-bottom:26px}
+  .sub{
+    font-size:23px;line-height:1.45;color:var(--muted);
+    max-width:860px;text-wrap:pretty;
+  }
+  .dark .sub{color:#BDB1A2}
+  .grad{
+    background:linear-gradient(92deg,#7A2E2A 0%,#A97C2F 58%,#C9A253 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .dark .grad{
+    background:linear-gradient(92deg,#E39A8F 0%,#D6B36A 60%,#F0D79B 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .gold{color:var(--gold)} .wine{color:var(--burgundy)} .sage{color:var(--sage)}
+  .dark .gold{color:#D6B36A}
+  .dark .wine{color:#E39A8F}
+
+  /* ================= CARTÕES ================= */
+  .grid{display:grid;gap:28px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 32px;
+    box-shadow:0 1px 0 rgba(28,25,23,.02),0 14px 30px -28px rgba(28,25,23,.45);
+  }
+  .dark .card{background:var(--navy-card);border-color:var(--navy-line);box-shadow:none}
+  .card.accent{border-color:rgba(169,124,47,.55);box-shadow:0 0 0 1px rgba(169,124,47,.12)}
+  .card.wine-edge{border-left:4px solid var(--burgundy)}
+  .kicker{
+    font-size:20px;font-weight:800;letter-spacing:.08em;line-height:1.2;
+    text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+  }
+  .dark .kicker{color:#A29484}
+  .big{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:52px;font-weight:700;letter-spacing:-.03em;
+    line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .big small{font-family:"Segoe UI",sans-serif;font-size:max(18px,.34em);font-weight:700;letter-spacing:.02em;margin-left:4px}
+  .note{font-size:22px;line-height:1.42;color:var(--muted);margin-top:8px;text-wrap:pretty}
+  .dark .note{color:#BDB1A2}
+  .note strong,.mini strong{color:var(--ink);font-weight:700}
+  .dark .note strong,.dark .mini strong{color:#F7F1E8}
+  .lead{font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  .mini{font-size:22px;line-height:1.42;color:var(--muted)}
+  .dark .mini{color:#BDB1A2}
+
+  /* ================= LISTAS ================= */
+  .list{display:grid;gap:14px}
+  .list p{font-size:22px;line-height:1.38;padding-left:24px;position:relative}
+  .list p::before{
+    content:"";position:absolute;left:2px;top:.56em;width:8px;height:8px;
+    border-radius:50%;background:var(--gold);
+  }
+  .dark .list p::before{background:#D6B36A}
+  .list p strong{font-weight:800}
+
+  /* ================= TIMELINE VERTICAL ================= */
+  .tlv{display:grid}
+  .tlv .item{
+    display:grid;grid-template-columns:120px 1fr;gap:18px;
+    padding:13px 0;border-top:1px solid var(--line);align-items:baseline;
+  }
+  .tlv .item:first-child{border-top:0;padding-top:0}
+  .tlv .item:last-child{padding-bottom:0}
+  .dark .tlv .item{border-color:var(--navy-line)}
+  .tlv .y{
+    font-weight:800;font-size:21px;line-height:1.2;color:var(--burgundy);
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  }
+  .dark .tlv .y{color:#D6B36A}
+  .tlv .t{font-size:23px;line-height:1.36;text-wrap:pretty}
+  .tlv .t strong{font-weight:800}
+  .tlv .t span{color:var(--muted)}
+  .dark .tlv .t span{color:#BDB1A2}
+  .tlv.roomy .item{padding:26px 0;grid-template-columns:130px 1fr}
+  .tlv.roomy .t{font-size:25px;line-height:1.4}
+
+  /* ================= PASSOS NUMERADOS ================= */
+  .steps{display:grid}
+  .steps .step{
+    display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:baseline;
+    padding:15px 0;border-top:1px solid var(--line);
+  }
+  .steps .step:first-child{border-top:0;padding-top:0}
+  .steps .step:last-child{padding-bottom:0}
+  .dark .steps .step{border-color:var(--navy-line)}
+  .steps .n{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:28px;font-weight:700;color:var(--gold);line-height:1;
+  }
+  .dark .steps .n{color:#D6B36A}
+  .steps .s{font-size:25px;line-height:1.3;text-wrap:pretty}
+  .steps .s strong{font-weight:800}
+  .steps.roomy .step{padding:22px 0}
+  .steps.roomy .step:first-child{padding-top:0}
+  .steps.roomy .step:last-child{padding-bottom:0}
+  .steps.roomy .s{font-size:27px}
+
+  /* ================= OBRAS ================= */
+  .works{display:grid}
+  .works .work{
+    display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;
+    padding:17px 0;border-top:1px solid var(--line);
+  }
+  .works .work:first-child{border-top:0;padding-top:0}
+  .works .work:last-child{padding-bottom:0}
+  .dark .works .work{border-color:var(--navy-line)}
+  .works .y{
+    font-size:24px;font-weight:800;color:var(--burgundy);
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  }
+  .dark .works .y{color:#D6B36A}
+  .works .w{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em;
+  }
+
+  /* ================= CAPA ================= */
+  .cover-rule{width:132px;height:1px;background:var(--gold);margin:38px auto}
+  .cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:64px;text-align:left;max-width:780px;margin:0 auto}
+
+  /* ================= CHIPS / TAGS ================= */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:20px;font-weight:600;padding:9px 17px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:#4F463D;white-space:nowrap;
+  }
+  .dark .chip{background:#1F1914;border-color:var(--navy-line);color:#D8CDBE}
+  .chip strong{color:var(--ink);font-weight:800}
+  .dark .chip strong{color:#fff}
+  .tag{
+    display:inline-block;font-size:17px;font-weight:800;letter-spacing:.06em;
+    padding:2px 8px;border-radius:5px;background:#F3E7DA;color:var(--burgundy);
+    text-transform:uppercase;vertical-align:2px;
+  }
+  .dark .tag{background:#33231E;color:#E39A8F}
+
+  /* ================= CALLOUT ================= */
+  .callout{
+    display:flex;gap:16px;align-items:flex-start;
+    border-radius:12px;padding:20px 24px;
+    background:#F7EDE2;border:1px solid #EAD8C3;
+  }
+  .dark .callout{background:#241A14;border-color:#3B2A1F}
+  .callout .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--burgundy);margin-top:8px}
+  .dark .callout .dot{background:#D6B36A}
+  .callout p{font-size:22px;line-height:1.4}
+  .callout strong{font-weight:800}
+
+  /* ================= CITAÇÃO ================= */
+  .quote{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:30px;line-height:1.3;letter-spacing:-.01em;
+    border-left:3px solid var(--gold);padding-left:24px;color:var(--ink);
+  }
+  .dark .quote{color:#F7F1E8;border-color:#D6B36A}
+  .quote small{display:block;margin-top:10px;font-family:"Segoe UI",sans-serif;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+  /* ================= RETRATO / MONOGRAMA ================= */
+  .portrait{
+    width:330px;height:410px;border-radius:6px;position:relative;
+    background:linear-gradient(160deg,#F1E5D4 0%,#E2D0B7 55%,#D3B993 100%);
+    border:1px solid #D8C6AB;display:grid;place-items:center;
+    box-shadow:0 26px 50px -30px rgba(60,40,20,.55);
+  }
+  .portrait::after{
+    content:"";position:absolute;inset:12px;border:1px solid rgba(122,46,42,.32);border-radius:3px;pointer-events:none;
+  }
+  .portrait .mono{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:132px;line-height:1;color:var(--burgundy);opacity:.86;letter-spacing:-.04em;
+  }
+  .portrait .cap{
+    position:absolute;left:26px;right:26px;bottom:24px;text-align:center;
+    font-size:16px;line-height:1.35;color:#5E4A38;letter-spacing:.06em;text-transform:uppercase;
+  }
+
+  /* ================= DIVISOR DE SEÇÃO ================= */
+  .section-slide{justify-content:center}
+  .section-grid{display:grid;grid-template-columns:360px 1fr;gap:54px;align-items:center;width:1152px}
+  .huge{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:240px;line-height:.8;letter-spacing:-.05em;
+    color:rgba(255,255,255,.04);
+    -webkit-text-stroke:1px rgba(214,179,106,.45);
+  }
+  .section-slide h1{font-size:74px;margin-bottom:18px}
+  .section-slide .sub{max-width:720px}
+
+  /* ================= UTILIDADES ================= */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+  .split.wide-left{grid-template-columns:1.25fr .75fr}
+  .row{display:flex;align-items:center;gap:20px}
+  .mt-s{margin-top:14px}.mt-m{margin-top:24px}.mt-l{margin-top:32px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .dark .divider{background:var(--navy-line)}
+  .foot{font-size:19px;line-height:1.35;color:#9A9186;margin-top:auto;padding-top:18px}
+  .dark .foot{color:#8C8073}
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px}
+  .ref{font-size:19px;line-height:1.42;color:var(--muted)}
+  .ref strong{color:var(--ink);font-weight:700}
+  .dark .ref{color:#BDB1A2}
+  .dark .ref strong{color:#F7F1E8}
+
+  /* ================= CONTROLES ================= */
+  .dots{
+    position:fixed;left:18px;top:50%;transform:translateY(-50%);
+    z-index:100;display:grid;gap:8px;
+  }
+  .dots button{
+    width:9px;height:9px;padding:0;border:0;border-radius:50%;
+    background:#8A7C6B;cursor:pointer;
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+    transition:background .2s ease,height .2s ease,border-radius .2s ease;
+  }
+  .dots button:hover{background:#4F4237}
+  .dots button.on{
+    height:22px;border-radius:999px;
+    background:linear-gradient(180deg,#7A2E2A,#B0842E);
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+  }
+
+  .nav{
+    position:fixed;right:20px;bottom:18px;z-index:100;
+    display:flex;align-items:center;gap:8px;
+    padding:7px;border-radius:999px;
+    background:var(--chrome-bg);border:1px solid var(--chrome-border);
+    backdrop-filter:blur(10px);
+  }
+  .counter{font-size:18px;font-weight:700;letter-spacing:.06em;color:var(--chrome-text);
+    font-variant-numeric:tabular-nums;padding:0 12px}
+  .nav-btn{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--chrome-btn-border);
+    background:var(--chrome-btn);display:grid;place-items:center;cursor:pointer;
+    color:var(--chrome-text);font-size:18px;line-height:1;transition:background .15s ease,transform .15s ease;
+  }
+  .nav-btn:hover{background:var(--chrome-btn-border);transform:translateY(-1px)}
+
+  /* ================= IMPRESSÃO / PDF ================= */
+  @page{size:13.333in 7.5in;margin:0}
+  @media print{
+    html,body{overflow:visible;height:auto;background:#fff}
+    .stage-wrap{position:static;overflow:visible;background:#fff}
+    .stage{
+      position:static;transform:none;width:auto;height:auto;
+      box-shadow:none;border-radius:0;overflow:visible;
+    }
+    .nav,.dots{display:none}
+    .progress{display:none}
+    .slide{
+      position:relative;inset:auto;
+      width:13.333in;height:7.5in;
+      opacity:1;visibility:visible;transform:none;
+      page-break-after:always;
+    }
+    .slide:last-child{page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="progress"><i id="progress"></i></div>
+
+    <!-- 01 · CAPA -->
+    <section class="slide">
+      <div class="wrap" style="justify-content:center;text-align:center">
+        <p class="eyebrow" style="margin-bottom:20px">Fundamentos Sócio-filosóficos da Educação</p>
+        <h1 style="font-size:88px;margin-bottom:20px">Émile <span class="grad">Durkheim</span></h1>
+        <p class="sub" style="margin:0 auto;max-width:760px;font-size:24px">
+          Biografia · Contexto histórico · Principais obras · Principais críticos
+        </p>
+
+        <div class="cover-rule"></div>
+
+        <div class="cover-meta">
+          <div>
+            <p class="kicker" style="text-align:center">Equipe</p>
+            <p class="lead" style="font-size:24px;line-height:1.65;text-align:center">
+              Davi Delmiro<br>Gabriel Lucas<br>Hennan Lewis
+            </p>
+          </div>
+          <div>
+            <p class="kicker" style="text-align:center">Professor</p>
+            <p class="lead" style="font-size:24px;line-height:1.65;text-align:center">
+              Dr. Anderson Costa
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ROTEIRO -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Roteiro</p>
+        <h2>Quatro partes,<br><span class="grad">uma pergunta de fundo</span>.</h2>
+        <p class="sub">O que mantém uma sociedade unida — e o que a educação tem a ver com isso?</p>
+
+        <div class="grid g4 mt-l">
+          <div class="card">
+            <div class="big" style="font-size:42px;color:var(--gold)">01</div>
+            <div class="lead" style="font-size:26px">Biografia</div>
+          </div>
+          <div class="card">
+            <div class="big" style="font-size:42px;color:var(--gold)">02</div>
+            <div class="lead" style="font-size:26px">Contexto histórico</div>
+          </div>
+          <div class="card">
+            <div class="big" style="font-size:42px;color:var(--gold)">03</div>
+            <div class="lead" style="font-size:26px">Principais obras</div>
+          </div>
+          <div class="card">
+            <div class="big" style="font-size:42px;color:var(--gold)">04</div>
+            <div class="lead" style="font-size:26px">Principais críticos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · DIVISOR BIOGRAFIA -->
+    <section class="slide dark section-slide">
+      <div class="section-grid">
+        <div class="huge">01</div>
+        <div>
+          <p class="eyebrow">Parte um</p>
+          <h1>Biografia</h1>
+          <p class="sub">De Épinal a Montparnasse.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · LINHA DO TEMPO -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Biografia · linha do tempo</p>
+        <h2>Uma vida em <span class="grad">seis marcos</span>.</h2>
+
+        <div class="grid g3 mt-s">
+          <div class="card">
+            <div class="big wine">1858</div>
+            <p class="note">Nasce em <strong>Épinal</strong>, na Lorena, filho de um rabino.</p>
+          </div>
+          <div class="card">
+            <div class="big wine">1879</div>
+            <p class="note">Entra na <strong>École Normale Supérieure</strong> — na terceira tentativa.</p>
+          </div>
+          <div class="card">
+            <div class="big wine">1887</div>
+            <p class="note">Assume o <strong>primeiro curso de ciência social</strong> da França, em Bordeaux. Casa com Louise Dreyfus.</p>
+          </div>
+          <div class="card">
+            <div class="big wine">1893</div>
+            <p class="note">Defende a tese e publica <strong>Da divisão do trabalho social</strong>.</p>
+          </div>
+          <div class="card">
+            <div class="big wine">1902</div>
+            <p class="note">Chega à <strong>Sorbonne</strong>; em 1913, a cátedra passa a se chamar “Educação e Sociologia”.</p>
+          </div>
+          <div class="card">
+            <div class="big wine">1917</div>
+            <p class="note">Morre em Paris, <strong>dois anos após a morte do filho</strong> na Primeira Guerra.</p>
+          </div>
+        </div>
+
+        <p class="foot">Os detalhes e as curiosidades vêm nas próximas páginas.</p>
+      </div>
+    </section>
+
+    <!-- 05 · RAÍZES -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Biografia · acontecimentos I</p>
+        <h2>Nasce num <span class="grad">mundo de fé</span>,<br>escolhe a ciência.</h2>
+
+        <div class="split mt-s">
+          <div>
+            <p class="sub" style="font-size:21px;max-width:none">
+              <strong style="color:var(--ink)">David Émile Durkheim</strong> nasceu em 15 de abril de 1858, em Épinal,
+              na Lorena. Filho de <strong style="color:var(--ink)">Moïse Durkheim</strong>, rabino dos Vosges e da
+              Haute-Marne, e de <strong style="color:var(--ink)">Mélanie Isidor</strong>, que mantinha um comércio de
+              bordados. A família vinha de <strong style="color:var(--ink)">oito gerações de rabinos</strong>.
+            </p>
+            <div class="divider"></div>
+            <p class="sub" style="font-size:21px;max-width:none">
+              Começou a estudar em uma escola rabínica, mas cedo decidiu não seguir a carreira do pai.
+              Manteve, porém, os laços com a família e a comunidade judaica.
+            </p>
+            <div class="quote mt-m" style="font-size:24px">
+              “Não se esqueça de que sou filho de rabino.”
+              <small>Frase atribuída a Durkheim</small>
+            </div>
+          </div>
+
+          <div class="grid" style="gap:14px">
+            <div class="card wine-edge" style="padding:18px 20px">
+              <div class="kicker">Oito gerações</div>
+              <p class="note" style="margin-top:0">Rabinos de pai para filho, até Moïse — e até o próprio Émile, que rompeu a corrente.</p>
+            </div>
+            <div class="card wine-edge" style="padding:18px 20px">
+              <div class="kicker">Caçula de cinco</div>
+              <p class="note" style="margin-top:0">O irmão mais velho, Israël, morreu bebê em 1846 — antes de Émile nascer.</p>
+            </div>
+            <div class="card wine-edge" style="padding:18px 20px">
+              <div class="kicker">Uma ruptura, não um corte</div>
+              <p class="note" style="margin-top:0">Deixou a escola rabínica e a prática religiosa; não deixou a família nem a comunidade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · FORMAÇÃO E CARREIRA -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Biografia · acontecimentos II</p>
+        <h2>Da província à <span class="grad">Sorbonne</span>.</h2>
+
+        <div class="grid g2 mt-s">
+          <div class="card">
+            <div class="kicker">1879 · Terceira tentativa</div>
+            <div class="lead">Entra na École Normale Supérieure.</div>
+            <p class="note">Na turma estavam <strong>Jean Jaurès</strong> e <strong>Henri Bergson</strong>.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">1882 · Sétimo de oito</div>
+            <div class="lead">Aprovação na agrégation de filosofia.</div>
+            <p class="note">Ficou em <strong>penúltimo</strong> lugar, após uma doença grave no ano anterior.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">1885–86 · A lição alemã</div>
+            <div class="lead">Marburgo, Berlim e Leipzig.</div>
+            <p class="note">Ali aprendeu o valor do <strong>empirismo</strong> e da pesquisa concreta.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">1887 · Bordeaux</div>
+            <div class="lead">O primeiro curso de ciência social da França.</div>
+            <p class="note">No mesmo ano, casou-se com <strong>Louise Dreyfus</strong>. Tiveram Marie e André.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · CURIOSIDADES -->
+    <section class="slide dark">
+      <div class="wrap">
+        <p class="eyebrow">Biografia · curiosidades</p>
+        <h2>Quatro histórias<br><span class="grad">pouco conhecidas</span>.</h2>
+
+        <div class="split mt-s" style="grid-template-columns:.8fr 1.2fr;align-items:start">
+          <div>
+            <div class="big" style="font-size:76px;color:#D6B36A">1859</div>
+            <p class="kicker" style="margin-top:8px">o processo dos bordados</p>
+            <p class="note" style="font-size:21px;margin-top:10px">
+              O pai, <strong>Moïse</strong>, foi acusado de ceder o gabinete rabínico ao
+              comércio de bordados da mãe. O Consistório pediu sua renúncia;
+              a cidade o defendeu.
+            </p>
+          </div>
+
+          <div class="tlv roomy">
+            <div class="item">
+              <span class="y">Épinal</span>
+              <p class="t">A cidade das <strong>“imagens de Épinal”</strong>. Família paterna de Haguenau, na Alsácia.</p>
+            </div>
+            <div class="item">
+              <span class="y">1882</span>
+              <p class="t"><strong>Sétimo entre oito</strong> na <em>agrégation</em>, após uma doença grave.</p>
+            </div>
+            <div class="item">
+              <span class="y">Mauss</span>
+              <p class="t">O sobrinho famoso: filho de Rosine, autor de <em>Ensaio sobre a dádiva</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="foot">Fonte: Wikipédia (fr), “Moïse Durkheim”; Schwarzfuchs (2014), p. 23–47.</p>
+      </div>
+    </section>
+
+    <!-- 08 · A PERDA DO FILHO -->
+    <section class="slide dark">
+      <div class="wrap">
+        <p class="eyebrow">Biografia · o fim</p>
+        <h2>A guerra levou o filho.<br><span class="grad">Dois anos depois, levou ele.</span></h2>
+
+        <div class="split mt-s" style="grid-template-columns:.8fr 1.2fr;align-items:start">
+          <div>
+            <div class="big" style="font-size:76px;color:#D6B36A">1915</div>
+            <p class="note" style="font-size:21px;margin-top:10px">
+              <strong>André Armand Durkheim</strong> (1892–1915), filho de Émile, morreu em combate
+              em dezembro de 1915, em <strong>Davidovo, na Bulgária</strong>. Tinha 23 anos.
+              A ficha oficial o registra como <em>“morto pela França”</em>.
+            </p>
+          </div>
+
+          <div class="tlv">
+            <div class="item">
+              <span class="y">1914</span>
+              <p class="t">Começa a guerra. Durkheim adere à <strong>União Sagrada</strong> e escreve textos de propaganda patriótica.</p>
+            </div>
+            <div class="item">
+              <span class="y">1915</span>
+              <p class="t">Publica <em>A Alemanha acima de tudo</em>. Em dezembro, <strong>André morre no front</strong>. O pai nunca se recupera.</p>
+            </div>
+            <div class="item">
+              <span class="y">15 nov. 1917</span>
+              <p class="t">Após um derrame, morre em casa, no nº 4 da <strong>avenue d'Orléans</strong>, em Paris. É enterrado em Montparnasse.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g3 mt-m" style="gap:14px">
+          <div class="card" style="padding:14px 18px">
+            <div class="big" style="font-size:38px;color:#D6B36A">23<small>anos</small></div>
+            <p class="mini" style="margin-top:2px">idade de André quando morreu</p>
+          </div>
+          <div class="card" style="padding:14px 18px">
+            <div class="big" style="font-size:38px;color:#D6B36A">2<small>anos</small></div>
+            <p class="mini" style="margin-top:2px">entre a morte do filho e a dele</p>
+          </div>
+          <div class="card" style="padding:14px 18px">
+            <div class="big" style="font-size:38px;color:#D6B36A">59<small>anos</small></div>
+            <p class="mini" style="margin-top:2px">idade de Durkheim ao morrer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · CÍRCULO E CEMITÉRIO -->
+    <section class="slide dark">
+      <div class="wrap">
+        <p class="eyebrow">Biografia · o círculo e o além</p>
+        <h2>Quem divide com ele<br><span class="grad">o Montparnasse</span>.</h2>
+
+        <div class="split mt-s" style="grid-template-columns:.8fr 1.2fr;align-items:start">
+          <div>
+            <div class="big" style="font-size:76px;color:#D6B36A">5</div>
+            <p class="kicker" style="margin-top:8px">divisão do cemitério</p>
+            <p class="note" style="font-size:21px;margin-top:10px">
+              O <strong>Montparnasse</strong> é o segundo maior cemitério de Paris:
+              <strong>47 acres</strong> e mais de <strong>35 mil túmulos</strong>.
+              Durkheim está na <strong>divisão 5</strong>, um dos antigos setores judeus.
+            </p>
+          </div>
+
+          <div class="tlv">
+            <div class="item">
+              <span class="y">Sartre</span>
+              <p class="t">Filósofo do <strong>existencialismo</strong>, autor de <em>O ser e o nada</em>. Recusou o Nobel de Literatura de 1964.</p>
+            </div>
+            <div class="item">
+              <span class="y">Beauvoir</span>
+              <p class="t">Filósofa e escritora de <em>O segundo sexo</em>, obra fundadora do pensamento feminista. Companheira de Sartre.</p>
+            </div>
+            <div class="item">
+              <span class="y">Bartholdi</span>
+              <p class="t">Escultor, autor da <strong>Estátua da Liberdade</strong>, em Nova York.</p>
+            </div>
+            <div class="item">
+              <span class="y">Poincaré</span>
+              <p class="t">Matemático e físico, um dos fundadores do estudo do <strong>caos</strong>.</p>
+            </div>
+            <div class="item">
+              <span class="y">Coriolis</span>
+              <p class="t">Físico que descreveu a <strong>força de Coriolis</strong>, que desvia os ventos e as correntes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · DIVISOR CONTEXTO -->
+    <section class="slide dark section-slide">
+      <div class="section-grid">
+        <div class="huge">02</div>
+        <div>
+          <p class="eyebrow">Parte dois</p>
+          <h1>Contexto histórico</h1>
+          <p class="sub">Revolução Francesa e Primeira Revolução Industrial.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · REVOLUÇÃO FRANCESA (1) -->
+    <section class="slide dark">
+      <div class="wrap" style="justify-content:center">
+        <p class="eyebrow" style="margin-bottom:24px">Contexto histórico</p>
+
+        <div class="split" style="grid-template-columns:.72fr 1.28fr;gap:64px;align-items:center;flex:1">
+          <div>
+            <p class="big" style="font-size:82px;color:#D6B36A;line-height:1.02;letter-spacing:-.035em">Revolução<br>Francesa</p>
+          </div>
+
+          <div class="steps roomy">
+            <div class="step"><span class="n">01</span><p class="s">França, século XVIII</p></div>
+            <div class="step"><span class="n">02</span><p class="s">Aspectos do feudalismo</p></div>
+            <div class="step"><span class="n">03</span><p class="s">Iluminismo</p></div>
+            <div class="step"><span class="n">04</span><p class="s">Assembleia dos Estados Gerais</p></div>
+            <div class="step"><span class="n">05</span><p class="s">Formação da Assembleia Nacional Constituinte</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · REVOLUÇÃO FRANCESA (2) -->
+    <section class="slide dark">
+      <div class="wrap" style="justify-content:center">
+        <p class="eyebrow" style="margin-bottom:24px">Contexto histórico</p>
+
+        <div class="split" style="grid-template-columns:.72fr 1.28fr;gap:64px;align-items:center;flex:1">
+          <div>
+            <p class="big" style="font-size:82px;color:#D6B36A;line-height:1.02;letter-spacing:-.035em">Revolução<br>Francesa</p>
+          </div>
+
+          <div class="steps roomy">
+            <div class="step"><span class="n">06</span><p class="s">Tomada da Bastilha</p></div>
+            <div class="step"><span class="n">07</span><p class="s">Liberdade, igualdade e fraternidade</p></div>
+            <div class="step"><span class="n">08</span><p class="s">Fuga e execução do rei Luís XVI em praça pública</p></div>
+            <div class="step"><span class="n">09</span><p class="s">Implantação da república</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · REVOLUÇÃO INDUSTRIAL -->
+    <section class="slide">
+      <div class="wrap" style="justify-content:center">
+        <p class="eyebrow" style="margin-bottom:24px">Contexto histórico</p>
+
+        <div class="split" style="grid-template-columns:.72fr 1.28fr;gap:64px;align-items:center;flex:1">
+          <div>
+            <div class="big wine" style="font-size:136px;line-height:.85">1750</div>
+            <p class="lead" style="font-size:36px;margin-top:22px">Primeira Revolução<br>Industrial</p>
+          </div>
+
+          <div class="steps roomy">
+            <div class="step"><span class="n">01</span><p class="s">Inglaterra</p></div>
+            <div class="step"><span class="n">02</span><p class="s">País com grande acúmulo de capital, poderoso e com grandes reservas de carvão</p></div>
+            <div class="step"><span class="n">03</span><p class="s">Máquina a vapor</p></div>
+            <div class="step"><span class="n">04</span><p class="s">Tear mecânico</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · CONTEXTO SOCIAL E ESPACIAL -->
+    <section class="slide">
+      <div class="wrap" style="justify-content:center">
+        <p class="eyebrow" style="margin-bottom:24px">Contexto histórico</p>
+
+        <div class="split" style="grid-template-columns:.72fr 1.28fr;gap:64px;align-items:center;flex:1">
+          <div>
+            <div class="big wine" style="font-size:104px;line-height:.9">Espaço</div>
+            <p class="lead" style="font-size:36px;margin-top:22px">Contexto espacial</p>
+            <p class="note" style="font-size:24px;margin-top:8px">Indústria perto da matéria-prima</p>
+          </div>
+
+          <div>
+            <p class="kicker" style="margin-bottom:14px">Contexto social</p>
+            <div class="steps roomy">
+              <div class="step"><span class="n">01</span><p class="s">Êxodo rural</p></div>
+              <div class="step"><span class="n">02</span><p class="s">Divisão de classes</p></div>
+              <div class="step"><span class="n">03</span><p class="s">Condições de trabalho</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 · DIVISOR OBRAS -->
+    <section class="slide dark section-slide">
+      <div class="section-grid">
+        <div class="huge">03</div>
+        <div>
+          <p class="eyebrow">Parte três</p>
+          <h1>Principais obras</h1>
+          <p class="sub">Sete obras de Émile Durkheim.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 · PANORAMA DAS OBRAS -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Principais obras</p>
+        <h2>Sete <span class="grad">obras</span>.</h2>
+
+        <div class="works mt-s">
+          <div class="work"><span class="y">1893</span><span class="w">Da divisão do trabalho social</span></div>
+          <div class="work"><span class="y">1895</span><span class="w">Regras do método sociológico</span></div>
+          <div class="work"><span class="y">1897</span><span class="w">O suicídio</span></div>
+          <div class="work"><span class="y">1902</span><span class="w">A educação moral</span></div>
+          <div class="work"><span class="y">1907</span><span class="w">Sociedade e trabalho</span></div>
+          <div class="work"><span class="y">1912</span><span class="w">As formas elementares de vida religiosa</span></div>
+          <div class="work"><span class="y">1912</span><span class="w">Lições de Sociologia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · AS REGRAS -->
+    <section class="slide dark">
+      <div class="wrap">
+        <p class="eyebrow">Principais obras</p>
+        <h2>As regras do<br><span class="grad">método sociológico</span></h2>
+
+        <div class="split mt-s" style="grid-template-columns:.3fr .7fr;gap:60px;align-items:center">
+          <div>
+            <div class="big" style="font-size:132px;color:#D6B36A;line-height:.9">1895</div>
+          </div>
+
+          <div>
+            <p class="sub" style="font-size:27px;line-height:1.5;max-width:none;color:#F7F1E8">
+              A obra <em>As regras do método sociológico</em>, publicada em 1895, é de suma importância para a ciência moderna.
+            </p>
+            <p class="sub" style="font-size:27px;line-height:1.5;max-width:none;color:#F7F1E8;margin-top:30px">
+              Neste livro, o autor define a metodologia de estudo de toda área das ciências sociais. Nestas páginas, Durkheim estabelece as regras para a sociologia enquanto ciência, seus métodos de pesquisa e lhe atribui um objeto de estudo — a sociedade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 · DIVISOR CRÍTICOS -->
+    <section class="slide dark section-slide">
+      <div class="section-grid">
+        <div class="huge">04</div>
+        <div>
+          <p class="eyebrow">Parte quatro</p>
+          <h1>Principais críticos</h1>
+          <p class="sub">Onde o projeto de Durkheim foi contestado — e por quê.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 · TRÊS VOZES -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Críticos · duas objeções e uma herança</p>
+        <h2>Dois críticos e<br><span class="grad">um herdeiro</span>.</h2>
+
+        <div class="grid g3 mt-s" style="flex:1;grid-auto-rows:1fr;gap:26px">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker">Gabriel Tarde <span style="white-space:nowrap">· 1843–1904</span></div>
+            <div class="lead">“O indivíduo primeiro.”</div>
+            <p class="note" style="font-size:24px">
+              Rival de Durkheim. Explicava o social pela <strong>imitação</strong> e pela
+              interação entre indivíduos. No debate de 1903, acusou-o de “metafísica”.
+            </p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker">Jack D. Douglas <span style="white-space:nowrap">· 1937–</span></div>
+            <div class="lead">“As estatísticas mentem?”</div>
+            <p class="note" style="font-size:24px">
+              Em <em>The Social Meanings of Suicide</em> (1967), questionou as estatísticas
+              oficiais — e a base empírica de Durkheim.
+            </p>
+          </div>
+          <div class="card accent" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker">Robert K. Merton <span style="white-space:nowrap">· 1910–2003</span></div>
+            <div class="lead">“A anomia levada a sério.”</div>
+            <p class="note" style="font-size:24px">
+              Concordou com o núcleo da obra: adotou o conceito de <strong>anomia</strong> e o
+              levou para a pesquisa empírica, com as teorias de médio alcance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 · CRÍTICAS DE FUNDO -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Críticos · as objeções de fundo</p>
+        <h2>O que estava em jogo<br><span class="grad">no método</span>.</h2>
+
+        <div class="grid g3 mt-s">
+          <div class="card">
+            <div class="kicker">Falácia ecológica</div>
+            <p class="mini">Tirar conclusões sobre indivíduos a partir de dados de grupos — o risco apontado em <em>O suicídio</em>.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Determinismo social</div>
+            <p class="mini">Se tudo vem da sociedade, o que sobra da ação e da liberdade individual?</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Retrato estático</div>
+            <p class="mini">A acusação de que ele não explicaria a mudança — crítica hoje bastante relativizada.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Viés de época</div>
+            <p class="mini">Em <em>O suicídio</em>, ele explica diferenças de gênero por “instinto” — tese incompatível com o conhecimento atual.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Sociologismo</div>
+            <p class="mini">Reduzir religião, moral e conhecimento à sociedade — a crítica de Georges Gurvitch ao durkheimianismo.</p>
+          </div>
+          <div class="card accent">
+            <div class="kicker">O saldo</div>
+            <p class="mini">As críticas não acabaram com o projeto: obrigaram a sociologia a sofisticar <strong>dados, escala e teoria</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21 · SÍNTESE -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Síntese</p>
+        <h2>Por que Durkheim<br><span class="grad">ainda importa</span>.</h2>
+
+        <div class="grid g3 mt-s" style="flex:1;grid-auto-rows:1fr">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker">Fundou</div>
+            <p class="lead">Uma disciplina</p>
+            <div class="divider"></div>
+            <p class="mini">A sociologia como campo acadêmico, com objeto (o fato social) e método (a comparação).</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker">Deixou</div>
+            <p class="lead">Conceitos vivos</p>
+            <div class="divider"></div>
+            <p class="mini"><strong>Anomia, consciência coletiva, solidariedade, socialização</strong> — palavras que usamos até hoje.</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker">Deixou em aberto</div>
+            <p class="lead">Um debate</p>
+            <div class="divider"></div>
+            <p class="mini">Estrutura × ação, coletivo × indivíduo, explicação × interpretação.</p>
+          </div>
+        </div>
+
+        <p class="foot">Durkheim morreu em 1917. O problema que ele formulou, não.</p>
+      </div>
+    </section>
+
+    <!-- 22 · REFERÊNCIAS -->
+    <section class="slide">
+      <div class="wrap">
+        <p class="eyebrow">Referências</p>
+        <h2>Fontes <span class="grad">consultadas</span>.</h2>
+
+        <div class="refs mt-m">
+          <p class="ref"><strong>WIKIPÉDIA.</strong> Émile Durkheim. Disponível em: pt.wikipedia.org/wiki/Émile_Durkheim.</p>
+          <p class="ref"><strong>WIKIPÉDIA.</strong> Moïse Durkheim. Disponível em: fr.wikipedia.org/wiki/Moïse_Durkheim.</p>
+          <p class="ref"><strong>WIKIPÉDIA.</strong> Marcel Mauss. Disponível em: pt.wikipedia.org/wiki/Marcel_Mauss.</p>
+          <p class="ref"><strong>WIKIPÉDIA.</strong> Cemitério do Montparnasse. Disponível em: pt.wikipedia.org/wiki/Cemitério_do_Montparnasse.</p>
+          <p class="ref"><strong>WIKIPÉDIA.</strong> Gabriel Tarde; Arnold van Gennep. Disponível em: en.wikipedia.org e fr.wikipedia.org.</p>
+          <p class="ref"><strong>DOUGLAS, Jack D.</strong> The Social Meanings of Suicide. Princeton: Princeton University Press, 1967.</p>
+          <p class="ref"><strong>FOURNIER, Marcel.</strong> Marcel Mauss: A Biography. Paris: Fayard, 1994.</p>
+          <p class="ref"><strong>LUKES, Steven.</strong> Emile Durkheim: His Life and Work — A Historical and Critical Study. Stanford: Stanford University Press, 1985.</p>
+          <p class="ref"><strong>MERTON, Robert K.</strong> Social Theory and Social Structure. Nova York: Free Press, 1968.</p>
+          <p class="ref"><strong>DURKHEIM, Émile.</strong> As regras do método sociológico. São Paulo: Martins Fontes, 2007.</p>
+        </div>
+
+        <p class="foot">Consultas realizadas em novembro de 2026.</p>
+      </div>
+    </section>
+
+    <!-- 23 · OBRIGADO -->
+    <section class="slide" style="justify-content:center;padding-top:40px;padding-bottom:40px">
+      <div class="wrap" style="text-align:center;justify-content:center">
+        <h1 style="margin:0;font-size:96px">Obrigado</h1>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="nav">
+  <span class="counter" id="counter">01 / 22</span>
+  <button class="nav-btn" id="prev" aria-label="Slide anterior">↑</button>
+  <button class="nav-btn" id="next" aria-label="Próximo slide">↓</button>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const dotsBox = document.getElementById('dots');
+  let current = 0;
+
+  /* bolinhas de navegação */
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
+    b.addEventListener('click', () => go(i));
+    dotsBox.appendChild(b);
+  });
+  const dots = [...dotsBox.children];
+
+  /* 16:9 fixo: escala o palco 1280x720 para caber na tela */
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.setProperty('--s', scale);
+  }
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', fitStage);
+  fitStage();
+
+  function paint() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('on', i === current));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    progress.style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    paint();
+  }
+
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
+    else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  paint();
+</script>
+</body>
+</html>
